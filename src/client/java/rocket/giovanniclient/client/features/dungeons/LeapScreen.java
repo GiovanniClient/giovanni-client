@@ -28,12 +28,14 @@ final class LeapScreen extends ContainerScreen {
     private static final int MUTED_COLOR = 0xFFAAB6C7;
 
     private final List<LeapButton> buttons = new ArrayList<>();
-    private List<LeapTarget> layout = LeapLayout.assign(List.of(), LeapTarget::dungeonClass);
+    private final List<DungeonClass> classOrder;
+    private List<LeapTarget> layout = List.of();
     private float titleScale;
     private float titleY;
 
-    LeapScreen(ContainerScreen original, Inventory inventory) {
+    LeapScreen(ContainerScreen original, Inventory inventory, List<DungeonClass> classOrder) {
         super(original.getMenu(), inventory, original.getTitle());
+        this.classOrder = List.copyOf(classOrder);
     }
 
     @Override
@@ -66,7 +68,7 @@ final class LeapScreen extends ContainerScreen {
     protected void containerTick() {
         LocalPlayer player = minecraft.player;
         List<LeapTarget> targets = player == null ? List.of() : LeapTargets.read(getMenu(), player);
-        layout = LeapLayout.assign(targets, LeapTarget::dungeonClass);
+        layout = LeapLayout.assign(targets, LeapTarget::dungeonClass, classOrder);
     }
 
     @Override

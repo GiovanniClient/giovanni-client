@@ -22,4 +22,9 @@ enum DungeonClass {
     int color() {
         return color;
     }
+
+    @Override
+    public String toString() {
+        return label;
+    }
 }

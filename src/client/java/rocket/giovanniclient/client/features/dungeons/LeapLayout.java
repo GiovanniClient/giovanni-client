@@ -7,16 +7,15 @@ import java.util.List;
 import java.util.function.Function;
 
 final class LeapLayout {
-    private static final DungeonClass[] CLOCKWISE = DungeonClass.values();
-
     private LeapLayout() {}
 
     /** Assigns the other party members clockwise from the top, leaving empty vertices null. */
-    static <T> List<T> assign(List<T> targets, Function<? super T, DungeonClass> classOf) {
-        List<T> vertices = new ArrayList<>(Collections.nCopies(CLOCKWISE.length, null));
+    static <T> List<T> assign(List<T> targets, Function<? super T, DungeonClass> classOf,
+                              List<DungeonClass> classOrder) {
+        List<T> vertices = new ArrayList<>(Collections.nCopies(classOrder.size(), null));
         EnumMap<DungeonClass, List<T>> groups = new EnumMap<>(DungeonClass.class);
         List<T> unclassified = new ArrayList<>();
-        int targetCount = Math.min(targets.size(), CLOCKWISE.length - 1);
+        int targetCount = Math.min(targets.size(), classOrder.size() - 1);
         for (T target : targets.subList(0, targetCount)) {
             DungeonClass dungeonClass = classOf.apply(target);
             if (dungeonClass == null) {
@@ -26,16 +25,16 @@ final class LeapLayout {
             }
         }
 
-        for (DungeonClass dungeonClass : CLOCKWISE) {
-            List<T> group = groups.get(dungeonClass);
-            if (group != null) vertices.set(dungeonClass.ordinal(), group.getFirst());
+        for (int vertex = 0; vertex < classOrder.size(); vertex++) {
+            List<T> group = groups.get(classOrder.get(vertex));
+            if (group != null) vertices.set(vertex, group.getFirst());
         }
 
-        for (DungeonClass dungeonClass : CLOCKWISE) {
-            List<T> group = groups.get(dungeonClass);
+        for (int vertex = 0; vertex < classOrder.size(); vertex++) {
+            List<T> group = groups.get(classOrder.get(vertex));
             if (group == null) continue;
             for (int index = 1; index < group.size(); index++) {
-                placeClockwise(vertices, group.get(index), dungeonClass.ordinal() + 1);
+                placeClockwise(vertices, group.get(index), vertex + 1);
             }
         }
 

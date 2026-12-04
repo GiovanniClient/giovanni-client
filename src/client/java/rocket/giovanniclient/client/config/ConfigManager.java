@@ -9,9 +9,10 @@ import net.minecraft.client.Minecraft;
 import io.github.notenoughupdates.moulconfig.processor.BuiltinMoulConfigGuis;
 import io.github.notenoughupdates.moulconfig.processor.ConfigProcessorDriver;
 import io.github.notenoughupdates.moulconfig.processor.MoulConfigProcessor;
-import rocket.giovanniclient.giovanniclient.config.ClientConfigState;
+import rocket.giovanniclient.client.features.dungeons.DungeonConfig;
 import rocket.giovanniclient.client.features.pokedex.MobPokedex;
 import rocket.giovanniclient.client.features.render.BlockReplacements;
+import rocket.giovanniclient.giovanniclient.config.ClientConfigState;
 
 import java.io.IOException;
 import java.lang.reflect.ParameterizedType;
@@ -64,6 +65,8 @@ public class ConfigManager {
             throw new IllegalStateException("Unable to create GiovanniClient config directory", exception);
         }
         loadConfig();
+        if (config.dungeon == null) config.dungeon = new DungeonConfig();
+        config.dungeon.normalizeLeapClassOrder();
         BlockReplacements.refresh();
         registerClientConfigStateObservers();
         syncClientConfigState();

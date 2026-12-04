@@ -33,12 +33,13 @@ public final class SpiritLeap extends AbstractFeature {
 
         String title = ScoreboardUtils.stripMinecraftFormatting(next.getTitle().getString());
         if (!title.equals("Spirit Leap") && !title.equals("Teleport to Player")) return next;
-        if (!ConfigManager.getConfig().dungeon.leapMenu) return next;
+        DungeonConfig config = ConfigManager.getConfig().dungeon;
+        if (!config.leapMenu) return next;
 
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.player.containerMenu != original.getMenu()) return next;
         if (title.equals("Teleport to Player") && !LeapTargets.isInDungeon(client)) return next;
 
-        return new LeapScreen(original, client.player.getInventory());
+        return new LeapScreen(original, client.player.getInventory(), config.leapClassOrder);
     }
 }
