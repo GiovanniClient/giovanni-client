@@ -51,7 +51,7 @@ public final class BingoSplashAlerts extends AbstractFeature {
                 connection = new FeedConnection(client);
                 connection.open();
             }
-        } else if (connection.isClosed() || now - connection.lastMessageAt >= IDLE_TIMEOUT_NANOS) {
+        } else if (connection.isClosed() || now - connection.lastKeepaliveAt >= IDLE_TIMEOUT_NANOS) {
             disconnect();
             nextAttemptAt = now + RETRY_DELAY_NANOS;
         }
@@ -70,7 +70,15 @@ public final class BingoSplashAlerts extends AbstractFeature {
 
     private void disconnect() {
         if (connection == null) return;
-        connection.opening.thenAccept(WebSocket::abort);
+        connection.opening.thenAccept(socket -> {
+            if (!socket.isInputClosed() && !socket.isOutputClosed()) {
+                socket.sendClose(WebSocket.NORMAL_CLOSURE, "User requested disconnect")
+                        .exceptionally(error -> {
+                            socket.abort();
+                            return null;
+                        });
+            }
+        });
         connection = null;
     }
 
@@ -107,7 +115,7 @@ public final class BingoSplashAlerts extends AbstractFeature {
     private final class FeedConnection implements WebSocket.Listener {
         private final Minecraft client;
         private final StringBuilder text = new StringBuilder();
-        private volatile long lastMessageAt = System.nanoTime();
+        private volatile long lastKeepaliveAt = System.nanoTime();
         private CompletableFuture<WebSocket> opening;
 
         private FeedConnection(Minecraft client) {
@@ -129,7 +137,6 @@ public final class BingoSplashAlerts extends AbstractFeature {
 
         @Override
         public CompletionStage<?> onText(WebSocket socket, CharSequence data, boolean last) {
-            lastMessageAt = System.nanoTime();
             if (data.length() > MAX_MESSAGE_LENGTH - text.length()) {
                 socket.abort();
                 return null;
@@ -137,9 +144,15 @@ public final class BingoSplashAlerts extends AbstractFeature {
 
             text.append(data);
             if (last) {
-                // The BSC feed sends sender|discordId|type|details, with the hub in details.
-                String[] fields = text.toString().split("\\|", 4);
+                String message = text.toString();
                 text.setLength(0);
+                if ("KEEPALIVE".equals(message)) {
+                    lastKeepaliveAt = System.nanoTime();
+                    socket.request(1);
+                    return null;
+                }
+                // The BSC feed sends sender|discordId|type|details, with the hub in details.
+                String[] fields = message.split("\\|", 4);
                 if (fields.length >= 3 && "SPLASH".equalsIgnoreCase(fields[2])) {
                     String details = fields.length == 4 ? fields[3] : "";
                     client.execute(() -> onSplash(client, this, fields[0], details));
