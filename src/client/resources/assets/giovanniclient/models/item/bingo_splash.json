@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "giovanniclient:item/gabibbo"
+  },
+  "display": {
+    "fixed": {
+      "scale": [0.61, 1, 1]
+    }
+  }
+}

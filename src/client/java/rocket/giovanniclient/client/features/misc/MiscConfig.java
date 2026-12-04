@@ -5,6 +5,11 @@ import io.github.notenoughupdates.moulconfig.annotations.ConfigOption;
 
 public class MiscConfig {
 
+    @Expose
+    @ConfigOption(name = "Bingo Splash Alerts", desc = "Show Bingo Splash Community announcements in-game and play the Ender Dragon death sound.")
+    @ConfigEditorBoolean
+    public boolean BINGO_SPLASH_ALERTS = false;
+
     // hoppity is NOT fun so it does not belong in the fun config, fuck the eggs!
     @Expose
     @ConfigOption(name = "No egg GUI", desc = "Automatically close chocolate egg GUI during Hoppity's hunt")

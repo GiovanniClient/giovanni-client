@@ -16,6 +16,7 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import rocket.giovanniclient.client.config.ConfigManager;
 import rocket.giovanniclient.client.features.farming.AutoPestCycle;
 import rocket.giovanniclient.client.features.inventorybuttons.EditModeState;
+import rocket.giovanniclient.client.features.misc.BingoSplashAlerts;
 import rocket.giovanniclient.client.features.render.PlayerTracer;
 import rocket.giovanniclient.client.features.render.PokedexMobGlow;
 import rocket.giovanniclient.client.features.render.IslandGlowLists;
@@ -67,6 +68,11 @@ public final class ClientCustomCommands {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             slash_giovanniclient(dispatcher);
             registerUpdateCheck(dispatcher);
+            dispatcher.register(ClientCommands.literal("gio")
+                    .then(ClientCommands.literal("splash").executes(context -> {
+                        BingoSplashAlerts.preview(Minecraft.getInstance());
+                        return 1;
+                    })));
             inventorybuttons(dispatcher);
             slash_dumpsidebar(dispatcher);
             slash_dumptab(dispatcher);
@@ -91,6 +97,7 @@ public final class ClientCustomCommands {
             }).then(ClientCommands.literal("help").executes(context -> {
                         context.getSource().sendFeedback(Component.literal("§e/gio§7: open the configuration. §e/gio dex help§7: show all Pokédex commands."));
                         context.getSource().sendFeedback(Component.literal("§e/gio update-check§7: check for GiovanniClient updates."));
+                        context.getSource().sendFeedback(Component.literal("§e/gio splash§7: preview the Bingo Splash alert."));
                         context.getSource().sendFeedback(Component.literal("§e/gio farming§7: toggle Farming for this Garden visit. Turns off when you leave."));
                         context.getSource().sendFeedback(Component.literal("§e/gio glow <name|list|remove <name>|clear|off>§7: saved list, up to 10 names per island."));
                         context.getSource().sendFeedback(Component.literal("§e/gio hide <name|list|remove <name>|clear|off>§7: hide mobs."));

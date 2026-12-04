@@ -1,5 +1,6 @@
 package rocket.giovanniclient.client.features;
 
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -12,6 +13,7 @@ import rocket.giovanniclient.client.features.dungeons.SpiritLeap;
 import rocket.giovanniclient.client.features.farming.AutoPestCycle;
 import rocket.giovanniclient.client.features.farming.MagicJellybeanHider;
 import rocket.giovanniclient.client.features.fun.FakeMotesLoss;
+import rocket.giovanniclient.client.features.misc.BingoSplashAlerts;
 import rocket.giovanniclient.client.features.misc.CloseChocolateEggs;
 import rocket.giovanniclient.client.features.pokedex.MobPokedex;
 import rocket.giovanniclient.client.features.render.MineshaftArmorStandESP;
@@ -54,6 +56,9 @@ public class FeatureManager {
         register(new AutoSoulcry());
         register(new BlazeShieldHighlight());
         register(new CloseChocolateEggs());
+        BingoSplashAlerts bingoSplashAlerts = new BingoSplashAlerts();
+        register(bingoSplashAlerts);
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> bingoSplashAlerts.shutdown());
 
         register(new AutoAgaricusCap());
         register(new FakeMotesLoss());
