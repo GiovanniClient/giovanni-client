@@ -55,6 +55,7 @@
     "render.NoBlindnessEffectsMixin",
     "render.NoBlindnessMixin",
     "render.NoCameraOverlaysMixin",
+    "render.BingoSplashAnimationMixin",
     "render.NoDarknessMixin",
     "render.NoFogMixin",
     "render.NoHurtCamMixin",

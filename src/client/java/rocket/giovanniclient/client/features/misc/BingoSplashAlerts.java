@@ -23,7 +23,7 @@ import java.util.concurrent.CompletionStage;
 import java.util.regex.Pattern;
 
 public final class BingoSplashAlerts extends AbstractFeature {
-    private static final Identifier SPLASH_ID = Identifier.fromNamespaceAndPath("giovanniclient", "bingo_splash");
+    public static final Identifier SPLASH_ID = Identifier.fromNamespaceAndPath("giovanniclient", "bingo_splash");
     private static final SoundEvent SPLASH_SOUND = SoundEvent.createVariableRangeEvent(SPLASH_ID);
     private static final URI FEED = URI.create("wss://api.bscmod.com/");
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
@@ -93,12 +93,19 @@ public final class BingoSplashAlerts extends AbstractFeature {
 
     private static void showAlert(Minecraft client, String sender, String details) {
         var hub = HUB_PATTERN.matcher(details);
-        String location = hub.find() ? "Hub " + hub.group(1)
-                : details.lines().filter(line -> !line.isBlank()).findFirst().orElse("");
-        String subtitle = location.isEmpty() ? sender : location + " · " + sender;
+        String title = "Bingo Splash";
+        String subtitle = sender;
+        if (hub.find()) {
+            title = "Hub " + hub.group(1);
+            subtitle = "Bingo Splash · " + sender;
+        } else {
+            String location = details.lines().filter(line -> !line.isBlank()).findFirst().orElse("");
+            if (!location.isEmpty()) subtitle = location + " · " + sender;
+        }
         int subtitleWidth = client.getWindow().getGuiScaledWidth() / 2 - 8;
+        client.gui.hud.setTimes(5, 85, 10);
         client.gui.hud.setSubtitle(Component.literal(client.font.plainSubstrByWidth(subtitle, subtitleWidth)));
-        client.gui.hud.setTitle(Component.literal("Bingo Splash").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        client.gui.hud.setTitle(Component.literal(title).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
 
         MutableComponent message = Component.literal("[Bingo Splash] ").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(sender).withStyle(ChatFormatting.YELLOW));
