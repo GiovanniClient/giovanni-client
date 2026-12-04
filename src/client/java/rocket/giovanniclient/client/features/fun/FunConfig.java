@@ -2,6 +2,7 @@ package rocket.giovanniclient.client.features.fun;
 
 import com.google.gson.annotations.Expose;
 import io.github.notenoughupdates.moulconfig.annotations.ConfigEditorBoolean;
+import io.github.notenoughupdates.moulconfig.annotations.ConfigEditorInfoText;
 import io.github.notenoughupdates.moulconfig.annotations.ConfigOption;
 
 public class FunConfig {
@@ -22,6 +23,6 @@ public class FunConfig {
 
     @Expose
     @ConfigOption(name = "SBO AFK Timeout patch", desc = "iykyk.")
-    @ConfigEditorBoolean
+    @ConfigEditorInfoText(infoTitle = "§cBroken feature")
     public boolean SBO_ONE_SECOND_AFK_TIMEOUT = false;
 }
