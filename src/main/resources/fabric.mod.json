@@ -7,7 +7,7 @@
   "authors": [],
   "contact": {},
   "license": "GPL-3.0",
-  "icon": "assets/giovanniclient/icon.png",
+  "icon": "assets/giovanniclient/icon/icon.png",
   "environment": "client",
   "entrypoints": {
     "fabric-datagen": [
