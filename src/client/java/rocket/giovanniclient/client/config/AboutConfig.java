@@ -53,10 +53,18 @@ public class AboutConfig extends Config {
 
     @Expose
     @Accordion
-    @ConfigOption(name = "Used Software, Libraries and Code", desc = "")
-    public UsedSoftware us = new UsedSoftware();
+    @ConfigOption(name = "Credits", desc = "Used Software, Libraries and Code... and more...")
+    public Credits us = new Credits();
 
-    public static class UsedSoftware {
+    public static class Credits {
+        @ConfigOption(name = "3D Rat Model (CC0 1.0)", desc = "sketchfab page is now down :(")
+        @ConfigEditorButton(buttonText = "Source")
+        public Runnable bigratmonster = () -> Util.getPlatform().openUri("https://3d.bigrat.monster/");
+
+        @ConfigOption(name = "Fritto Misto (Parody Cover)", desc = "SPLAAAAAAAAAAAAAAASH!")
+        @ConfigEditorButton(buttonText = "Source")
+        public Runnable unprogrammadiantonioricci = () -> Util.getPlatform().openUri("https://www.striscialanotizia.mediaset.it/cerca?search=fritto+misto");
+
         @ConfigOption(name = "MoulConfig (LGPL 3.0)", desc = "")
         @ConfigEditorButton(buttonText = "Source")
         public Runnable moulconfig = () -> Util.getPlatform().openUri("https://github.com/NotEnoughUpdates/MoulConfig");
@@ -73,7 +81,7 @@ public class AboutConfig extends Config {
         @ConfigEditorButton(buttonText = "Source")
         public Runnable libautoupdate = () -> Util.getPlatform().openUri("https://github.com/nea89o/libautoupdate");
 
-        @ConfigOption(name = "WI-Freecam (GPL 3.0)", desc = "rewritten with yarn mappings")
+        @ConfigOption(name = "WI-Freecam (GPL 3.0)", desc = "")
         @ConfigEditorButton(buttonText = "Source")
         public Runnable wi_freecam = () -> Util.getPlatform().openUri("https://github.com/Wurst-Imperium/WI-Freecam");
 
