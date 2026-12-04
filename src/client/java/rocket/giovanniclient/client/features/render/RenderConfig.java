@@ -62,6 +62,11 @@ public class RenderConfig {
         @ConfigOption(name = "No Camera Overlays", desc = "Removes fire, in-wall, and pumpkin overlays.")
         @ConfigEditorBoolean
         public boolean NO_CAMERA_OVERLAYS = false;
+
+        @Expose
+        @ConfigOption(name = "No Freeze Overlay", desc = "Hides the frost around the edges of the screen while freezing.")
+        @ConfigEditorBoolean
+        public boolean NO_FREEZE_OVERLAY = false;
     }
 
     @Expose

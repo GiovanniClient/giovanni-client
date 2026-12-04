@@ -38,10 +38,18 @@ public class NoBlindnessEffectsMixin {
             return false;
         }
 
-        if (!effect.is(MobEffects.BLINDNESS) && !effect.is(MobEffects.DARKNESS)) {
+        if (!giovanni$matchesEffect(effect, MobEffects.BLINDNESS) && !giovanni$matchesEffect(effect, MobEffects.DARKNESS)) {
             return false;
         }
 
         return Minecraft.getInstance().player == (Object) this;
+    }
+
+    @Unique
+    private static boolean giovanni$matchesEffect(Holder<MobEffect> effect, Holder<MobEffect> expected) {
+        if (effect instanceof Holder.Reference<MobEffect> reference) {
+            return expected.is(reference.key());
+        }
+        return effect.value().equals(expected.value());
     }
 }
