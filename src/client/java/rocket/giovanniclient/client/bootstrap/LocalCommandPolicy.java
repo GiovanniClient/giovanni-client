@@ -5,7 +5,7 @@ import java.util.Set;
 
 /** Our command namespaces belong to the client even when parsing or registration fails. */
 public final class LocalCommandPolicy {
-    public static final Set<String> ROOTS = Set.of("gio", "giovanni", "giovanniclient", "zoo");
+    public static final Set<String> ROOTS = Set.of("gio", "giovanni", "giovanniclient", "zoo", "joe");
 
     private LocalCommandPolicy() {}
 
