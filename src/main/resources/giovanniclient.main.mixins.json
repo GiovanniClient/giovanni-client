@@ -6,8 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ClientIntentionPacketMixin",
-    "YggdrasilMinecraftSessionServiceMixin",
-    "YggdrasilServicesKeyInfoMixin"
+    "MinecraftServicesSessionServiceMixin",
+    "MinecraftServicesKeyInfoMixin"
   ],
   "injectors": {
     "defaultRequire": 1

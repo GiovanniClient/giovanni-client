@@ -7,6 +7,7 @@
  */
 package net.wimods.freecam.clickgui.screens;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -23,7 +24,6 @@ import net.wimods.freecam.mixin.ScreenAccessor;
 import net.wimods.freecam.settings.ColorSetting;
 import net.wimods.freecam.util.ColorUtils;
 import net.wimods.freecam.util.WurstColors;
-import org.lwjgl.glfw.GLFW;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -244,11 +244,11 @@ public final class EditColorScreen extends Screen
 	{
 		switch(context.key())
 		{
-			case GLFW.GLFW_KEY_ENTER:
+			case InputConstants.KEY_RETURN:
 			done();
 			break;
 			
-			case GLFW.GLFW_KEY_ESCAPE:
+			case InputConstants.KEY_ESCAPE:
 			minecraft.gui.setScreen(prevScreen);
 			break;
 		}

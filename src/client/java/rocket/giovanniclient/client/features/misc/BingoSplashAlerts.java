@@ -24,6 +24,7 @@ import java.util.regex.Pattern;
 
 public final class BingoSplashAlerts extends AbstractFeature {
     public static final Identifier SPLASH_ID = Identifier.fromNamespaceAndPath("giovanniclient", "bingo_splash");
+    public static final int SPLASH_ANIMATION_TICKS = 80;
     private static final SoundEvent SPLASH_SOUND = SoundEvent.createVariableRangeEvent(SPLASH_ID);
     private static final URI FEED = URI.create("wss://api.bscmod.com/");
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
@@ -91,6 +92,10 @@ public final class BingoSplashAlerts extends AbstractFeature {
         showAlert(client, "Splash preview", "Hub 1");
     }
 
+    public static boolean isSplashAnimation(ItemStack item) {
+        return SPLASH_ID.equals(item.get(DataComponents.ITEM_MODEL));
+    }
+
     private static void showAlert(Minecraft client, String sender, String details) {
         var hub = HUB_PATTERN.matcher(details);
         String title = "Bingo Splash";
@@ -113,9 +118,11 @@ public final class BingoSplashAlerts extends AbstractFeature {
             message.append(Component.literal(": " + details).withStyle(ChatFormatting.WHITE));
         }
         Utils.mutableComponentToChat(message);
-        ItemStack splashTotem = new ItemStack(Items.TOTEM_OF_UNDYING);
-        splashTotem.set(DataComponents.ITEM_MODEL, SPLASH_ID);
-        client.gameRenderer.displayItemActivation(splashTotem);
+        if (client.player != null) {
+            ItemStack splashTotem = new ItemStack(Items.TOTEM_OF_UNDYING);
+            splashTotem.set(DataComponents.ITEM_MODEL, SPLASH_ID);
+            client.player.displayItemActivation(splashTotem);
+        }
         client.getSoundManager().play(SimpleSoundInstance.forUI(SPLASH_SOUND, 1.0F, 1.0F));
     }
 

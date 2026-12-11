@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
@@ -13,7 +14,6 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Quaternionf;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -66,7 +66,7 @@ public final class GlbRatModel {
 
         matrices.pushPose();
         matrices.translate(rat.position().x() - cameraPosition.x(), rat.position().y() - cameraPosition.y() + rat.yOffset(), rat.position().z() - cameraPosition.z());
-        matrices.mulPose(new Quaternionf().rotationY((float) Math.toRadians(180.0f - rat.yRot())));
+        matrices.rotateDegrees(Axis.YP, 180.0f - rat.yRot());
         matrices.scale(MODEL_SCALE, MODEL_SCALE, MODEL_SCALE);
 
         collector.submitCustomGeometry(matrices, GiovanniRenderLayers.RAT_MODEL, model::render);

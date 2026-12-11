@@ -1,5 +1,6 @@
 package rocket.giovanniclient.client.features.inventorybuttons.itemlist;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -25,7 +26,8 @@ public final class ItemListDragHelper {
     private ItemListDragHelper() {}
 
     public static boolean handleMiddleClick(Screen screen, MouseButtonEvent click) {
-        if (!canHandle() || click.button() != 2 || !(OverlayManager.activeOverlay instanceof EditModeOverlay editOverlay)) {
+        if (!canHandle() || click.button() != InputConstants.MOUSE_BUTTON_MIDDLE
+                || !(OverlayManager.activeOverlay instanceof EditModeOverlay editOverlay)) {
             return false;
         }
 

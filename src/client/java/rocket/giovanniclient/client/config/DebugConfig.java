@@ -32,7 +32,7 @@ public class DebugConfig {
     public boolean SEE_INVISIBLE_ARMOR_STANDS = false;
 
     @Expose
-    @ConfigOption(name = "Yggdrasil", desc = "Enable Yggdrasil debug handling.")
+    @ConfigOption(name = "Yggdrasil", desc = "Log texture and property signature errors at debug level.")
     @ConfigEditorBoolean
     public Property<Boolean> YGGDRASIL = Property.of(false);
 }

@@ -1,6 +1,7 @@
 package rocket.giovanniclient.client.config;
 
 import com.google.gson.annotations.Expose;
+import com.mojang.blaze3d.Blaze3D;
 import io.github.notenoughupdates.moulconfig.Config;
 import io.github.notenoughupdates.moulconfig.annotations.Accordion;
 import io.github.notenoughupdates.moulconfig.annotations.ConfigEditorBoolean;
@@ -9,9 +10,10 @@ import io.github.notenoughupdates.moulconfig.annotations.ConfigOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Util;
 import rocket.giovanniclient.client.GiovanniClientClient;
 import rocket.giovanniclient.client.util.Utils;
+
+import java.net.URI;
 
 @SuppressWarnings("unused")
 public class AboutConfig extends Config {
@@ -59,35 +61,35 @@ public class AboutConfig extends Config {
     public static class Credits {
         @ConfigOption(name = "3D Rat Model (CC0 1.0)", desc = "sketchfab page is now down :(")
         @ConfigEditorButton(buttonText = "Source")
-        public Runnable bigratmonster = () -> Util.getPlatform().openUri("https://3d.bigrat.monster/");
+        public Runnable bigratmonster = () -> Blaze3D.openUri(URI.create("https://3d.bigrat.monster/"));
 
         @ConfigOption(name = "Fritto Misto (Parody Cover)", desc = "SPLAAAAAAAAAAAAAAASH!")
         @ConfigEditorButton(buttonText = "Source")
-        public Runnable unprogrammadiantonioricci = () -> Util.getPlatform().openUri("https://www.striscialanotizia.mediaset.it/cerca?search=fritto+misto");
+        public Runnable unprogrammadiantonioricci = () -> Blaze3D.openUri(URI.create("https://www.striscialanotizia.mediaset.it/cerca?search=fritto+misto"));
 
         @ConfigOption(name = "MoulConfig (LGPL 3.0)", desc = "")
         @ConfigEditorButton(buttonText = "Source")
-        public Runnable moulconfig = () -> Util.getPlatform().openUri("https://github.com/NotEnoughUpdates/MoulConfig");
+        public Runnable moulconfig = () -> Blaze3D.openUri(URI.create("https://github.com/NotEnoughUpdates/MoulConfig"));
 
         @ConfigOption(name = "Fabric (Apache 2.0)", desc = "")
         @ConfigEditorButton(buttonText = "Source")
-        public Runnable fabric = () -> Util.getPlatform().openUri("https://github.com/FabricMC/fabric");
+        public Runnable fabric = () -> Blaze3D.openUri(URI.create("https://github.com/FabricMC/fabric"));
 
         @ConfigOption(name = "Mixin (MIT)", desc = "")
         @ConfigEditorButton(buttonText = "Source")
-        public Runnable mixin = () -> Util.getPlatform().openUri("https://github.com/SpongePowered/Mixin/");
+        public Runnable mixin = () -> Blaze3D.openUri(URI.create("https://github.com/SpongePowered/Mixin/"));
 
         @ConfigOption(name = "LibAutoUpdate (BSD-2-Clause)", desc = "")
         @ConfigEditorButton(buttonText = "Source")
-        public Runnable libautoupdate = () -> Util.getPlatform().openUri("https://github.com/nea89o/libautoupdate");
+        public Runnable libautoupdate = () -> Blaze3D.openUri(URI.create("https://github.com/nea89o/libautoupdate"));
 
         @ConfigOption(name = "WI-Freecam (GPL 3.0)", desc = "")
         @ConfigEditorButton(buttonText = "Source")
-        public Runnable wi_freecam = () -> Util.getPlatform().openUri("https://github.com/Wurst-Imperium/WI-Freecam");
+        public Runnable wi_freecam = () -> Blaze3D.openUri(URI.create("https://github.com/Wurst-Imperium/WI-Freecam"));
 
         @ConfigOption(name = "SkyHanni (LGPL 2.1)", desc = "used as inspiration for moulconfig implementation\n(moulconfig docs aren't the best)")
         @ConfigEditorButton(buttonText = "Source")
-        public Runnable skyhanni = () -> Util.getPlatform().openUri("https://github.com/hannibal002/SkyHanni/");
+        public Runnable skyhanni = () -> Blaze3D.openUri(URI.create("https://github.com/hannibal002/SkyHanni/"));
     }
 
 }

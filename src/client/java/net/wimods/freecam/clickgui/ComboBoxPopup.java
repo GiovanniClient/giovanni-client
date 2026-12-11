@@ -7,12 +7,12 @@
  */
 package net.wimods.freecam.clickgui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.wimods.freecam.WiFreecam;
 import net.wimods.freecam.settings.EnumSetting;
 import net.wimods.freecam.util.RenderUtils;
-import org.lwjgl.glfw.GLFW;
 
 public final class ComboBoxPopup<T extends Enum<T>> extends Popup
 {
@@ -39,7 +39,7 @@ public final class ComboBoxPopup<T extends Enum<T>> extends Popup
 	@Override
 	public void handleMouseClick(int mouseX, int mouseY, int mouseButton)
 	{
-		if(mouseButton != GLFW.GLFW_MOUSE_BUTTON_LEFT)
+		if(mouseButton != InputConstants.MOUSE_BUTTON_LEFT)
 			return;
 		
 		int yi1 = getY() - 11;

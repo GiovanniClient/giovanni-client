@@ -11,11 +11,10 @@ import com.google.common.collect.Maps;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.KeyMapping;
 import net.wimods.freecam.WiFreecam;
 import net.wimods.freecam.mixinterface.IKeyMapping;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -27,20 +26,26 @@ import java.util.Map;
 public abstract class KeyMappingMixin implements IKeyMapping
 {
 	@Shadow
-	private InputConstants.Key key;
+	protected InputConstants.Key key;
 	
 	@Override
 	@Unique
 	@Deprecated // use IKeyMapping.isActuallyDown() instead
 	public boolean freecam_isActuallyDown()
 	{
-		Window window = WiFreecam.MC.getWindow();
+		if(key.equals(InputConstants.UNKNOWN))
+			return false;
+
 		int code = key.getValue();
 		
 		if(key.getType() == InputConstants.Type.MOUSE)
-			return GLFW.glfwGetMouseButton(window.handle(), code) == 1;
+		{
+			// SDL uses button numbers starting at one and mask bits starting at zero.
+			return code > 0 && code <= Integer.SIZE
+				&& (SDLMouse.SDL_GetMouseState(null, null) & (1 << (code - 1))) != 0;
+		}
 		
-		return InputConstants.isKeyDown(window, code);
+		return InputConstants.isKeyDown(code);
 	}
 	
 	/*

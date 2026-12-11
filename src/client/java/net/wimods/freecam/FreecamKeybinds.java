@@ -12,7 +12,6 @@ import com.mojang.blaze3d.platform.InputConstants.Type;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -26,15 +25,13 @@ public final class FreecamKeybinds
 	private final ArrayList<KeyMapping> all = new ArrayList<>();
 	
 	public final KeyMapping toggleKey =
-		key("key.wi_freecam.toggle", Type.KEYSYM, GLFW.GLFW_KEY_U);
+		key("key.wi_freecam.toggle", InputConstants.KEY_U);
 	
 	public final KeyMapping openSettingsKey =
-		key("key.wi_freecam.open_settings", Type.KEYSYM,
-			GLFW.GLFW_KEY_RIGHT_CONTROL);
+		key("key.wi_freecam.open_settings", InputConstants.KEY_RCONTROL);
 	
 	public final KeyMapping switchControlKey =
-		key("key.wi_freecam.switch_control", Type.KEYSYM,
-			InputConstants.UNKNOWN.getValue());
+		key("key.wi_freecam.switch_control", InputConstants.UNKNOWN.getValue());
 	
 	public void onUpdate()
 	{
@@ -50,10 +47,10 @@ public final class FreecamKeybinds
 			freecam.getSettings().applyInputTo.selectNext();
 	}
 	
-	private KeyMapping key(String name, Type type, int keyCode)
+	private KeyMapping key(String name, int keyCode)
 	{
 		KeyMapping key =
-			new KeyMapping(name, type, keyCode, category, all.size());
+			new KeyMapping(name, Type.KEYBOARD, keyCode, category, all.size());
 		all.add(key);
 		KeyMappingHelper.registerKeyMapping(key);
 		return key;

@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -25,15 +24,14 @@ public final class ClientKeybinds {
     //public static final String CATEGORY = "key.categories.wi_freecam";
 
     public static void register() {
-        openConfig = key("Open Config", "Open Config", GLFW.GLFW_KEY_K);
-        openInvButtonEditor = key("key.giovanniclient.open_inv_button_editor", "Open Inventory Button Editor", GLFW.GLFW_KEY_O);
-        // The main keyboard's '+' key on the Italian layout (GLFW uses US key positions).
-        cycleGuiScale = key("key.giovanniclient.cycle_gui_scale", "Cycle GUI Scale", GLFW.GLFW_KEY_RIGHT_BRACKET);
+        openConfig = key("Open Config", "Open Config", InputConstants.KEY_K);
+        openInvButtonEditor = key("key.giovanniclient.open_inv_button_editor", "Open Inventory Button Editor", InputConstants.KEY_O);
+        // The physical right-bracket key is '+' on the Italian layout.
+        cycleGuiScale = key("key.giovanniclient.cycle_gui_scale", "Cycle GUI Scale", InputConstants.KEY_RBRACKET);
     }
 
     private static KeyMapping key(String name, String displayName, int defaultKey) {
-        KeyMapping key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                name, InputConstants.Type.KEYSYM, defaultKey, GIOVANNI));
+        KeyMapping key = KeyMappingHelper.registerKeyMapping(new KeyMapping(name, defaultKey, GIOVANNI));
         KEY_NAMES.put(name, displayName);
         return key;
     }

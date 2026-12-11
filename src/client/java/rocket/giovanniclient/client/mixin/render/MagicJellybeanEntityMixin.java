@@ -13,7 +13,7 @@ import rocket.giovanniclient.client.features.farming.MagicJellybeanHider;
 public class MagicJellybeanEntityMixin {
     @Inject(method = "isEntityVisible", at = @At("HEAD"), cancellable = true)
     private void giovanni$hideMagicJellybean(Entity entity, Frustum frustum, double x, double y, double z,
-                                            CallbackInfoReturnable<Boolean> cir) {
+                                            float partialTick, long gameTime, CallbackInfoReturnable<Boolean> cir) {
         if (MagicJellybeanHider.shouldHide(entity)) cir.setReturnValue(false);
     }
 }

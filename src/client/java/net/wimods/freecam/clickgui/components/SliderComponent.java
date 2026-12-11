@@ -7,6 +7,7 @@
  */
 package net.wimods.freecam.clickgui.components;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -17,7 +18,6 @@ import net.wimods.freecam.clickgui.screens.EditSliderScreen;
 import net.wimods.freecam.settings.SliderSetting;
 import net.wimods.freecam.util.RenderUtils;
 import net.wimods.freecam.util.text.WText;
-import org.lwjgl.glfw.GLFW;
 
 public final class SliderComponent extends Component
 {
@@ -45,14 +45,14 @@ public final class SliderComponent extends Component
 		
 		switch(mouseButton)
 		{
-			case GLFW.GLFW_MOUSE_BUTTON_LEFT:
+			case InputConstants.MOUSE_BUTTON_LEFT:
 			if(hasControlDown)
 				MC.gui.setScreen(new EditSliderScreen(MC.gui.screen(), setting));
 			else
 				dragging = true;
 			break;
 			
-			case GLFW.GLFW_MOUSE_BUTTON_RIGHT:
+			case InputConstants.MOUSE_BUTTON_RIGHT:
 			setting.setValue(setting.getDefaultValue());
 			break;
 		}

@@ -42,12 +42,11 @@ public abstract class CameraMixin implements TrackedWaypoint.Camera
 	}
 
 	/**
-	 * Turns off smart culling while Freecam is active, matching WI-Freecam
-	 * 26.2 and avoiding visual holes without renderer-specific hooks.
+	 * Turns off smart culling while Freecam is active to avoid visual holes.
 	 */
 	@Inject(method = "extractRenderState", at = @At("RETURN"))
 	private void onExtractRenderState(CameraRenderState cameraState,
-		float cameraEntityPartialTicks, CallbackInfo ci)
+		DeltaTracker deltaTracker, CallbackInfo ci)
 	{
 		if(WiFreecam.INSTANCE.isEnabled())
 			cameraState.smartCull = false;

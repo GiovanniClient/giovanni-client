@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -83,7 +84,7 @@ public final class AutoAgaricusCap extends AbstractFeature {
         if (hitDelayTicks-- > 0) return;
 
         // swing + break exactly once
-        client.player.swing(InteractionHand.MAIN_HAND);
+        client.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
         client.gameMode.startDestroyBlock(trackedPos, bhr.getDirection());
 
         reset();

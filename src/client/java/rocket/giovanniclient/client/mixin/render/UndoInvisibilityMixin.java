@@ -2,7 +2,7 @@ package rocket.giovanniclient.client.mixin.render;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -38,7 +38,7 @@ public abstract class UndoInvisibilityMixin {
         }
 
         // Fel → mob
-        if (rc.DUNGEON_ESP && entity instanceof EnderMan) {
+        if (rc.DUNGEON_ESP && entity instanceof Enderman) {
             if (!currentLocation.contains("Catacombs")) return;
             cir.setReturnValue(false);
             return;

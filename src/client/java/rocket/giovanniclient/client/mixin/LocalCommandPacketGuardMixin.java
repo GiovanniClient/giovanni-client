@@ -22,7 +22,7 @@ public abstract class LocalCommandPacketGuardMixin {
             at = @At("HEAD"), cancellable = true)
     private void giovanni$neverSendLocalCommand(Packet<?> packet, ChannelFutureListener listener, boolean flush, CallbackInfo ci) {
         if (packet instanceof ServerboundCommandSuggestionPacket suggestions) {
-            if (LocalCommandPolicy.isLocal(suggestions.getCommand())) ci.cancel();
+            if (LocalCommandPolicy.isLocal(suggestions.command())) ci.cancel();
             return;
         }
         boolean local = switch (packet) {

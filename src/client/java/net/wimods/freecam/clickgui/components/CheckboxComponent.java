@@ -7,6 +7,7 @@
  */
 package net.wimods.freecam.clickgui.components;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -16,7 +17,6 @@ import net.wimods.freecam.clickgui.ClickGuiIcons;
 import net.wimods.freecam.clickgui.Component;
 import net.wimods.freecam.settings.CheckboxSetting;
 import net.wimods.freecam.util.RenderUtils;
-import org.lwjgl.glfw.GLFW;
 
 public final class CheckboxComponent extends Component
 {
@@ -39,11 +39,11 @@ public final class CheckboxComponent extends Component
 	{
 		switch(mouseButton)
 		{
-			case GLFW.GLFW_MOUSE_BUTTON_LEFT:
+			case InputConstants.MOUSE_BUTTON_LEFT:
 			setting.setChecked(!setting.isChecked());
 			break;
 			
-			case GLFW.GLFW_MOUSE_BUTTON_RIGHT:
+			case InputConstants.MOUSE_BUTTON_RIGHT:
 			setting.setChecked(setting.isCheckedByDefault());
 			break;
 		}

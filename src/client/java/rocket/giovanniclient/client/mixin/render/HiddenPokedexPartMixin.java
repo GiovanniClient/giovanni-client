@@ -12,7 +12,7 @@ import rocket.giovanniclient.client.features.render.NamedEntityHide;
 @Mixin(EntityRenderDispatcher.class)
 public abstract class HiddenPokedexPartMixin {
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
-    private void giovanni$hidePokedexPart(Entity entity, Frustum frustum, double x, double y, double z,
+    private void giovanni$hidePokedexPart(Entity entity, Frustum frustum, double x, double y, double z, float partialTick,
                                           CallbackInfoReturnable<Boolean> cir) {
         if (NamedEntityHide.isHiddenDecoration(entity)) cir.setReturnValue(false);
     }

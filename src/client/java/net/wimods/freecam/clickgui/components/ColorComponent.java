@@ -7,6 +7,7 @@
  */
 package net.wimods.freecam.clickgui.components;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -18,7 +19,6 @@ import net.wimods.freecam.settings.ColorSetting;
 import net.wimods.freecam.util.ColorUtils;
 import net.wimods.freecam.util.RenderUtils;
 import net.wimods.freecam.util.text.WText;
-import org.lwjgl.glfw.GLFW;
 
 public final class ColorComponent extends Component
 {
@@ -44,11 +44,11 @@ public final class ColorComponent extends Component
 		
 		switch(mouseButton)
 		{
-			case GLFW.GLFW_MOUSE_BUTTON_LEFT:
+			case InputConstants.MOUSE_BUTTON_LEFT:
 			MC.gui.setScreen(new EditColorScreen(MC.gui.screen(), setting));
 			break;
 			
-			case GLFW.GLFW_MOUSE_BUTTON_RIGHT:
+			case InputConstants.MOUSE_BUTTON_RIGHT:
 			setting.setColor(setting.getDefaultColor());
 			break;
 		}

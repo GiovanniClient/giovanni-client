@@ -1,11 +1,11 @@
 package rocket.giovanniclient.client.mixin;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.CommandSuggestions;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.input.KeyEvent;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -53,8 +53,9 @@ public abstract class ChatHistoryMixin {
     private void giovanni$prioritizeHistory(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
         if (!giovanni$isHistoryPrefixEnabled()) return;
         // Command suggestions normally consume the arrows before moveInHistory is called.
-        if (event.key() == GLFW.GLFW_KEY_UP || event.key() == GLFW.GLFW_KEY_DOWN) {
-            moveInHistory(event.key() == GLFW.GLFW_KEY_UP ? -1 : 1);
+        int keycode = event.shortcutKey();
+        if (keycode == InputConstants.KEYCODE_UP || keycode == InputConstants.KEYCODE_DOWN) {
+            moveInHistory(keycode == InputConstants.KEYCODE_UP ? -1 : 1);
             cir.setReturnValue(true);
         }
     }

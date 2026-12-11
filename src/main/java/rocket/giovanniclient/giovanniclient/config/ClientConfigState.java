@@ -4,5 +4,5 @@ public final class ClientConfigState {
     private ClientConfigState() {}
 
     public static boolean proxyEnabled = false;
-    public static boolean suppressYggdrasilWarnings = false;
+    public static volatile boolean suppressYggdrasilWarnings = false;
 }
