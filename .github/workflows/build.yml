@@ -64,7 +64,7 @@ jobs:
             --notes "Automatic prerelease generated from commit ${GITHUB_SHA}."
 
       - name: Send release JAR to Discord
-        if: github.event_name == 'push' && github.ref == 'refs/heads/26.2'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/26.3'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
