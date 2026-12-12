@@ -8,6 +8,7 @@
 package net.wimods.freecam.clickgui.components;
 
 import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -49,13 +50,13 @@ public final class ColorComponent extends Component
 			break;
 			
 			case InputConstants.MOUSE_BUTTON_RIGHT:
-			setting.setColor(setting.getDefaultColor());
+			setting.resetToDefault();
 			break;
 		}
 	}
 	
 	@Override
-	public void render(GuiGraphicsExtractor context, int mouseX, int mouseY,
+	public void render(GuiGraphicsExtractor extractor, int mouseX, int mouseY,
 		float partialTicks)
 	{
 		int x1 = getX();
@@ -76,22 +77,22 @@ public final class ColorComponent extends Component
 		// background
 		float opacity = GUI.getOpacity();
 		int bgColor = RenderUtils.toIntColor(GUI.getBgColor(), opacity);
-		context.fill(x1, y1, x2, y3, bgColor);
+		extractor.fill(x1, y1, x2, y3, bgColor);
 		
 		// box
-		context.fill(x1, y3, x2, y2,
+		extractor.fill(x1, y3, x2, y2,
 			setting.getColorI(hovering ? 1F : opacity));
 		int outlineColor = RenderUtils.toIntColor(GUI.getAcColor(), 0.5F);
-		RenderUtils.drawBorder2D(context, x1, y3, x2, y2, outlineColor);
+		RenderUtils.drawBorder2D(extractor, x1, y3, x2, y2, outlineColor);
 		
 		// text
 		String name = setting.getName();
 		String value = ColorUtils.toHex(setting.getColor());
 		int valueWidth = TR.width(value);
 		int txtColor = GUI.getTxtColor();
-		context.guiRenderState.up();
-		context.text(TR, name, x1, y1 + 2, txtColor, false);
-		context.text(TR, value, x2 - valueWidth, y1 + 2, txtColor, false);
+		extractor.guiRenderState.up();
+		extractor.text(TR, name, x1, y1 + 2, txtColor, false);
+		extractor.text(TR, value, x2 - valueWidth, y1 + 2, txtColor, false);
 	}
 	
 	private String getColorTooltip()

@@ -7,17 +7,18 @@
  */
 package net.wimods.freecam.mixin;
 
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.waypoints.TrackedWaypoint;
 import net.wimods.freecam.WiFreecam;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Camera.class)
 public abstract class CameraMixin implements TrackedWaypoint.Camera
@@ -38,11 +39,14 @@ public abstract class CameraMixin implements TrackedWaypoint.Camera
 		float partialTicks = deltaTracker.getGameTimeDeltaPartialTick(true);
 		detached = true;
 		setPosition(freecam.getCamPos(partialTicks));
-		setRotation(freecam.getCamYaw(), freecam.getCamPitch());
+		if(!isPanoramicMode())
+			setRotation(freecam.getCamYaw(), freecam.getCamPitch());
 	}
 
 	/**
-	 * Turns off smart culling while Freecam is active to avoid visual holes.
+	 * Turns off smart culling when in Freecam, making things like caves
+	 * become visible that would normally be hidden behind other blocks and
+	 * thus skipped for better rendering performance.
 	 */
 	@Inject(method = "extractRenderState", at = @At("RETURN"))
 	private void onExtractRenderState(CameraRenderState cameraState,
@@ -52,6 +56,9 @@ public abstract class CameraMixin implements TrackedWaypoint.Camera
 			cameraState.smartCull = false;
 	}
 	
+	@Shadow
+	public abstract boolean isPanoramicMode();
+
 	@Shadow
 	protected abstract void setPosition(Vec3 pos);
 	

@@ -7,11 +7,10 @@
  */
 package net.wimods.freecam.clickgui;
 
-import net.minecraft.util.Mth;
+import java.util.stream.Stream;
+
 import net.wimods.freecam.WiFreecam;
 import net.wimods.freecam.settings.Setting;
-
-import java.util.stream.Stream;
 
 public final class SettingsWindow extends Window
 {
@@ -43,8 +42,8 @@ public final class SettingsWindow extends Window
 		if(y + getHeight() > mcWindow.getGuiScaledHeight())
 			y -= getHeight() - 14;
 		
-		x = Mth.clamp(x, 0, mcWindow.getGuiScaledWidth());
-		y = Mth.clamp(y, 0, mcWindow.getGuiScaledHeight());
+		x = Math.clamp(x, 0, mcWindow.getGuiScaledWidth());
+		y = Math.clamp(y, 0, mcWindow.getGuiScaledHeight());
 		
 		setX(x);
 		setY(y);

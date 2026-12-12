@@ -8,6 +8,7 @@
 package net.wimods.freecam.clickgui.components;
 
 import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -44,13 +45,13 @@ public final class CheckboxComponent extends Component
 			break;
 			
 			case InputConstants.MOUSE_BUTTON_RIGHT:
-			setting.setChecked(setting.isCheckedByDefault());
+			setting.resetToDefault();
 			break;
 		}
 	}
 	
 	@Override
-	public void render(GuiGraphicsExtractor context, int mouseX, int mouseY,
+	public void render(GuiGraphicsExtractor extractor, int mouseX, int mouseY,
 		float partialTicks)
 	{
 		int x1 = getX();
@@ -66,22 +67,22 @@ public final class CheckboxComponent extends Component
 			GUI.setTooltip(getTooltip());
 		
 		// background
-		context.fill(x3, y1, x2, y2, getFillColor(false));
+		extractor.fill(x3, y1, x2, y2, getFillColor(false));
 		
 		// box
-		context.fill(x1, y1, x3, y2, getFillColor(hovering));
+		extractor.fill(x1, y1, x3, y2, getFillColor(hovering));
 		int outlineColor = RenderUtils.toIntColor(GUI.getAcColor(), 0.5F);
-		RenderUtils.drawBorder2D(context, x1, y1, x3, y2, outlineColor);
+		RenderUtils.drawBorder2D(extractor, x1, y1, x3, y2, outlineColor);
 		
-		context.guiRenderState.up();
+		extractor.guiRenderState.up();
 		
 		// check
 		if(setting.isChecked())
-			ClickGuiIcons.drawCheck(context, x1, y1, x3, y2, hovering, false);
+			ClickGuiIcons.drawCheck(extractor, x1, y1, x3, y2, hovering, false);
 		
 		// text
 		String name = setting.getName();
-		context.text(TR, name, x3 + 2, y1 + 2, GUI.getTxtColor(), false);
+		extractor.text(TR, name, x3 + 2, y1 + 2, GUI.getTxtColor(), false);
 	}
 	
 	private int getFillColor(boolean hovering)

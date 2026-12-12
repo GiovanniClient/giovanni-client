@@ -7,15 +7,24 @@
  */
 package net.wimods.freecam.mixin;
 
+import java.util.function.Predicate;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.authlib.GameProfile;
+
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
@@ -24,13 +33,6 @@ import net.minecraft.world.phys.Vec3;
 import net.wimods.freecam.InputFaker;
 import net.wimods.freecam.InputFaker.TempRealInput;
 import net.wimods.freecam.WiFreecam;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.function.Predicate;
 
 @Mixin(LocalPlayer.class)
 public abstract class LocalPlayerMixin extends AbstractClientPlayer
@@ -48,10 +50,10 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer
 			cir.setReturnValue(false);
 	}
 	
-	@Inject(method = "tick()V", at = @At("HEAD"))
+	@Inject(method = {"tick()V", "rideTick()V"}, at = @At("HEAD"))
 	private void onTickHead(CallbackInfo ci)
 	{
-		InputFaker.swapIfNeeded();
+		InputFaker.swapIfNeeded(true);
 	}
 	
 	@Inject(method = "tick()V",
@@ -68,20 +70,15 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer
 		}
 	}
 	
-	@Inject(method = "tick()V", at = @At("RETURN"))
-	private void onTickReturn(CallbackInfo ci)
+	@Inject(method = "sendChanges()V", at = @At("HEAD"))
+	private void onSendChangesHead(CallbackInfo ci)
 	{
-		InputFaker.restoreIfNeeded();
+		InputFaker.swapIfNeeded(false);
 	}
 	
-	@Inject(method = "rideTick()V", at = @At("HEAD"))
-	private void onRideTickHead(CallbackInfo ci)
-	{
-		InputFaker.swapIfNeeded();
-	}
-	
-	@Inject(method = "rideTick()V", at = @At("RETURN"))
-	private void onRideTickReturn(CallbackInfo ci)
+	@Inject(method = {"tick()V", "rideTick()V", "sendChanges()V"},
+		at = @At("RETURN"))
+	private void onInputFakerReturn(CallbackInfo ci)
 	{
 		InputFaker.restoreIfNeeded();
 	}
@@ -123,7 +120,7 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer
 		Vec3 camStart = freecam.getCamPos(1F);
 		Vec3 scaledCamDir = freecam.getScaledCamDir(maxDist);
 		Vec3 camEnd = camStart.add(scaledCamDir);
-		AABB camBounds = instance.getType().getDimensions()
+		AABB camBounds = EntityTypes.PLAYER.getDimensions()
 			.makeBoundingBox(camStart).expandTowards(scaledCamDir).inflate(1);
 		
 		return original.call(instance, camStart, camEnd, camBounds, predicate,

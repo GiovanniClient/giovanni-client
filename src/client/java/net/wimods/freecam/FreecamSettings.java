@@ -7,17 +7,16 @@
  */
 package net.wimods.freecam;
 
-import net.minecraft.util.Mth;
+import java.awt.Color;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import net.wimods.freecam.settings.CheckboxSetting;
 import net.wimods.freecam.settings.ColorSetting;
 import net.wimods.freecam.settings.Setting;
 import net.wimods.freecam.settings.SliderSetting;
 import net.wimods.freecam.settings.SliderSetting.ValueDisplay;
-
-import java.awt.*;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 public final class FreecamSettings
 {
@@ -66,7 +65,6 @@ public final class FreecamSettings
 	public final CheckboxSetting reloadChunks =
 		new CheckboxSetting("Reload chunks",
 			"description.wurst.setting.freecam.reload_chunks", true);
-
 	
 	public FreecamSettings()
 	{
@@ -95,7 +93,7 @@ public final class FreecamSettings
 	
 	public double getActualVerticalSpeed()
 	{
-		return Mth.clamp(horizontalSpeed.getValue() * verticalSpeed.getValue(),
+		return Math.clamp(horizontalSpeed.getValue() * verticalSpeed.getValue(),
 			0.05, 10);
 	}
 	

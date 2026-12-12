@@ -7,22 +7,31 @@
  */
 package net.wimods.freecam;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.IllegalFormatException;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.BiConsumer;
+
 import com.google.common.collect.Lists;
 import com.google.gson.JsonParseException;
+
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.locale.Language;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.repository.KnownPack;
-import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.*;
-import java.util.function.BiConsumer;
 
 public final class FreecamTranslator implements ResourceManagerReloadListener
 {
@@ -36,15 +45,17 @@ public final class FreecamTranslator implements ResourceManagerReloadListener
 	{
 		mcEnglish = ClientLanguage.loadFrom(manager,
 			Lists.newArrayList("en_us"), false);
+		ModContainer mod = FabricLoader.getInstance()
+			.getModContainer("giovanniclient").orElseThrow();
 		
 		HashMap<String, String> currentLangStrings = new HashMap<>();
-		loadTranslations(manager, getCurrentLangCodes(),
+		loadTranslations(mod, getCurrentLangCodes(),
 			currentLangStrings::put);
 		this.currentLangStrings =
 			Collections.unmodifiableMap(currentLangStrings);
 		
 		HashMap<String, String> englishOnlyStrings = new HashMap<>();
-		loadTranslations(manager, List.of("en_us"), englishOnlyStrings::put);
+		loadTranslations(mod, List.of("en_us"), englishOnlyStrings::put);
 		this.englishOnlyStrings =
 			Collections.unmodifiableMap(englishOnlyStrings);
 	}
@@ -108,7 +119,7 @@ public final class FreecamTranslator implements ResourceManagerReloadListener
 	 */
 	public String translateMc(String key, Object... args)
 	{
-		if(!I18n.get(key).equals(key))
+		if(Language.getInstance().has(key))
 			return I18n.get(key, args);
 		
 		return key;
@@ -166,68 +177,33 @@ public final class FreecamTranslator implements ResourceManagerReloadListener
 		// Weird bug: Some users have their language set to "en_US" instead of
 		// "en_us" for some reason. Last seen in 1.21.
 		String mainLangCode = Minecraft.getInstance().getLanguageManager()
-			.getSelected().toLowerCase();
+			.getSelected().toLowerCase(Locale.ROOT);
 		
 		ArrayList<String> langCodes = new ArrayList<>();
 		langCodes.add("en_us");
-		if(!"en_us".equals(mainLangCode))
+		if(!"en_us".equals(mainLangCode) && mainLangCode.matches("[a-z0-9_-]+"))
 			langCodes.add(mainLangCode);
 		
 		return langCodes;
 	}
 	
-	private void loadTranslations(ResourceManager manager,
+	private void loadTranslations(ModContainer mod,
 		Iterable<String> langCodes, BiConsumer<String, String> entryConsumer)
 	{
 		for(String langCode : langCodes)
 		{
-			String langFilePath = "translations/" + langCode + ".json";
-			Identifier langId =
-				Identifier.fromNamespaceAndPath("wi_freecam", langFilePath);
-			
-			// IMPORTANT: Exceptions thrown by Language.loadFromJson() must
-			// be caught to prevent mod detection vulnerabilities using
-			// intentionally corrupted resource packs.
-			for(Resource resource : manager.getResourceStack(langId))
-				try(InputStream stream = resource.open())
-				{
-					if(isBuiltInWiFreecamResourcePack(resource))
-						Language.loadFromJson(stream, entryConsumer);
-					
-				}catch(IOException | JsonParseException e)
-				{
-					System.out
-						.println("Failed to load WI Freecam translations for "
-							+ langCode);
-					e.printStackTrace();
-					
-				}catch(Exception e)
-				{
-					System.out.println(
-						"Unexpected exception while loading WI Freecam translations for "
-							+ langCode);
-					e.printStackTrace();
-				}
+			// Read from the containing mod so resource packs cannot replace these strings.
+			Optional<Path> file = mod.findPath("assets/wi_freecam/translations/" + langCode + ".json");
+			if(file.isEmpty())
+				continue;
+
+			try(InputStream stream = Files.newInputStream(file.get()))
+			{
+				Language.loadFromJson(stream, entryConsumer);
+			}catch(IOException | JsonParseException e)
+			{
+				WiFreecam.LOGGER.error("Failed to load WI Freecam translations for {}", langCode, e);
+			}
 		}
-	}
-	
-	/**
-	 * Ensures that the given resource is from WI Freecam's built-in resource
-	 * pack, or at least from another client-side mod pretending to be WI
-	 * Freecam, as should be impossible for server-provided resource packs to
-	 * obtain a KnownPack of <code>fabric:wi_freecam</code>.
-	 */
-	private boolean isBuiltInWiFreecamResourcePack(Resource resource)
-	{
-		KnownPack knownPack = Optional.ofNullable(resource)
-			.flatMap(Resource::knownPackInfo).orElse(null);
-		if(knownPack == null)
-			return false;
-			
-		// Note: Namespace can be "fabric" or "vanilla" depending on
-		// Fabric API version (changed in 0.139.3+1.21.11).
-		return ("fabric".equals(knownPack.namespace())
-			|| "vanilla".equals(knownPack.namespace()))
-			&& "wi_freecam".equals(knownPack.id());
 	}
 }

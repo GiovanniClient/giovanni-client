@@ -7,14 +7,19 @@
  */
 package net.wimods.freecam.util.json;
 
-import com.google.gson.*;
-import com.google.gson.stream.MalformedJsonException;
-
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.stream.MalformedJsonException;
 
 public enum JsonUtils
 {
@@ -191,7 +196,7 @@ public enum JsonUtils
 	
 	public static WsonArray getAsArray(JsonElement json) throws JsonException
 	{
-		if(!json.isJsonArray())
+		if(json == null || !json.isJsonArray())
 			throw new JsonException("Not an array: " + json);
 		
 		return new WsonArray(json.getAsJsonArray());
@@ -199,7 +204,7 @@ public enum JsonUtils
 	
 	public static WsonObject getAsObject(JsonElement json) throws JsonException
 	{
-		if(!json.isJsonObject())
+		if(json == null || !json.isJsonObject())
 			throw new JsonException("Not an object: " + json);
 		
 		return new WsonObject(json.getAsJsonObject());

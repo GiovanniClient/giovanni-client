@@ -7,9 +7,12 @@
  */
 package net.wimods.freecam.settings;
 
+import java.awt.Color;
+import java.util.Objects;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
-import net.minecraft.util.Mth;
+
 import net.wimods.freecam.WiFreecam;
 import net.wimods.freecam.clickgui.Component;
 import net.wimods.freecam.clickgui.components.ColorComponent;
@@ -17,9 +20,6 @@ import net.wimods.freecam.util.ColorUtils;
 import net.wimods.freecam.util.json.JsonException;
 import net.wimods.freecam.util.json.JsonUtils;
 import net.wimods.freecam.util.text.WText;
-
-import java.awt.*;
-import java.util.Objects;
 
 public final class ColorSetting extends Setting
 {
@@ -68,7 +68,7 @@ public final class ColorSetting extends Setting
 	
 	public int getColorI(float alpha)
 	{
-		return getColorI((int)(Mth.clamp(alpha, 0, 1) * 255));
+		return getColorI((int)(Math.clamp(alpha, 0, 1) * 255));
 	}
 	
 	public int getRed()
@@ -98,6 +98,12 @@ public final class ColorSetting extends Setting
 	}
 	
 	@Override
+	public void resetToDefault()
+	{
+		setColor(defaultColor);
+	}
+
+	@Override
 	public Component getComponent()
 	{
 		return new ColorComponent(this);
@@ -116,7 +122,7 @@ public final class ColorSetting extends Setting
 		}catch(JsonException e)
 		{
 			e.printStackTrace();
-			setColor(defaultColor);
+			resetToDefault();
 		}
 	}
 	

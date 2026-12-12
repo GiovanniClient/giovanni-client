@@ -10,14 +10,13 @@ package net.wimods.freecam;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 public enum WurstRenderLayers
 {
 	;
 	
 	/**
-	 * Fogless counterpart to {@link RenderTypes#linesTranslucent()}.
+	 * Similar to {@link RenderType#getLines()}, but with line width 2.
 	 */
 	public static final RenderType LINES = RenderType.create("wi_freecam:lines",
 		RenderSetup.builder(WurstShaderPipelines.DEPTH_TEST_LINES)
@@ -25,7 +24,8 @@ public enum WurstRenderLayers
 			.createRenderSetup());
 	
 	/**
-	 * Fogless lines drawn through blocks and entities.
+	 * Similar to {@link RenderType#getLines()}, but with line width 2 and no
+	 * depth test.
 	 */
 	public static final RenderType ESP_LINES =
 		RenderType.create("wi_freecam:esp_lines",

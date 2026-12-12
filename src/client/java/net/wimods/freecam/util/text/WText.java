@@ -7,10 +7,11 @@
  */
 package net.wimods.freecam.util.text;
 
-import com.google.common.collect.Lists;
-import net.minecraft.network.chat.Component;
-
 import java.util.ArrayList;
+
+import com.google.common.collect.Lists;
+
+import net.minecraft.network.chat.Component;
 
 /**
  * Allows you to build more complex text out of multiple Wurst translations and

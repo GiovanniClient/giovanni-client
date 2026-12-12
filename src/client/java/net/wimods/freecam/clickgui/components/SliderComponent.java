@@ -8,6 +8,7 @@
 package net.wimods.freecam.clickgui.components;
 
 import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -47,13 +48,14 @@ public final class SliderComponent extends Component
 		{
 			case InputConstants.MOUSE_BUTTON_LEFT:
 			if(hasControlDown)
-				MC.gui.setScreen(new EditSliderScreen(MC.gui.screen(), setting));
+				MC.gui
+					.setScreen(new EditSliderScreen(MC.gui.screen(), setting));
 			else
 				dragging = true;
 			break;
 			
 			case InputConstants.MOUSE_BUTTON_RIGHT:
-			setting.setValue(setting.getDefaultValue());
+			setting.resetToDefault();
 			break;
 		}
 	}
@@ -81,7 +83,7 @@ public final class SliderComponent extends Component
 	}
 	
 	@Override
-	public void render(GuiGraphicsExtractor context, int mouseX, int mouseY,
+	public void render(GuiGraphicsExtractor extractor, int mouseX, int mouseY,
 		float partialTicks)
 	{
 		int x1 = getX();
@@ -117,22 +119,22 @@ public final class SliderComponent extends Component
 		
 		// background (around the rail)
 		int bgColor = RenderUtils.toIntColor(GUI.getBgColor(), opacity);
-		RenderUtils.fill2D(context, x1, y1, x2, y4, bgColor);
-		RenderUtils.fill2D(context, x1, y5, x2, y2, bgColor);
-		RenderUtils.fill2D(context, x1, y4, x3, y5, bgColor);
-		RenderUtils.fill2D(context, x4, y4, x2, y5, bgColor);
+		RenderUtils.fill2D(extractor, x1, y1, x2, y4, bgColor);
+		RenderUtils.fill2D(extractor, x1, y5, x2, y2, bgColor);
+		RenderUtils.fill2D(extractor, x1, y4, x3, y5, bgColor);
+		RenderUtils.fill2D(extractor, x4, y4, x2, y5, bgColor);
 		
 		// limit
 		float xl1 = x3;
 		float xl2 = x4;
 		
 		// rail
-		RenderUtils.fill2D(context, xl1, y4, xl2, y5,
+		RenderUtils.fill2D(extractor, xl1, y4, xl2, y5,
 			RenderUtils.toIntColor(GUI.getBgColor(), railOpacity));
-		RenderUtils.drawBorder2D(context, x3, y4, x4, y5,
+		RenderUtils.drawBorder2D(extractor, x3, y4, x4, y5,
 			RenderUtils.toIntColor(GUI.getAcColor(), 0.5F));
 		
-		context.guiRenderState.up();
+		extractor.guiRenderState.up();
 		
 		// knob
 		float xk1 = x1 + (x2 - x1 - 8) * (float)setting.getPercentage();
@@ -141,16 +143,16 @@ public final class SliderComponent extends Component
 		float yk2 = y2 - 1.5F;
 		int knobColor = grayedOut ? 0xC0808080 : RenderUtils
 			.toIntColor(setting.getKnobColor(), hSlider ? 1 : 0.75F);
-		RenderUtils.fill2D(context, xk1, yk1, xk2, yk2, knobColor);
-		RenderUtils.drawBorder2D(context, xk1, yk1, xk2, yk2, 0x80101010);
+		RenderUtils.fill2D(extractor, xk1, yk1, xk2, yk2, knobColor);
+		RenderUtils.drawBorder2D(extractor, xk1, yk1, xk2, yk2, 0x80101010);
 		
 		// text
 		String name = setting.getName();
 		String value = setting.getValueString();
 		int valueWidth = TR.width(value);
 		int txtColor = GUI.getTxtColor();
-		context.text(TR, name, x1, y1 + 2, txtColor, false);
-		context.text(TR, value, x2 - valueWidth, y1 + 2, txtColor, false);
+		extractor.text(TR, name, x1, y1 + 2, txtColor, false);
+		extractor.text(TR, value, x2 - valueWidth, y1 + 2, txtColor, false);
 	}
 	
 	private String getTextTooltip()

@@ -20,7 +20,7 @@
   "gui.wurst.generic.ctrl_left_click_for_precise_input": "§e[ctrl]§r+§e[click sinistro]§r per un inserimento preciso",
   "gui.wurst.generic.left_click_to_edit": "§e[click sinistro]§r per modificare",
   "gui.wurst.generic.right_click_to_reset": "§e[click destro]§r per ripristinare",
-  "key.category.wi_freecam.wi_freecam": "WI Freecam",
+  "key.category.wi_freecam.wi_freecam": "GiovanniClient Freecam",
   "key.wi_freecam.toggle": "Attiva/disattiva Freecam",
   "key.wi_freecam.switch_control": "Passa tra controllo telecamera e giocatore",
   "key.wi_freecam.open_settings": "Apri impostazioni"

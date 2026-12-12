@@ -8,6 +8,7 @@
 package net.wimods.freecam.clickgui.screens;
 
 import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -17,12 +18,10 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.CommonColors;
-import net.wimods.freecam.mixin.ScreenAccessor;
 import net.wimods.freecam.settings.SliderSetting;
 import net.wimods.freecam.settings.SliderSetting.ValueDisplay;
 import net.wimods.freecam.util.MathUtils;
-
-import java.util.List;
+import net.wimods.freecam.mixin.ScreenAccessor;
 
 public final class EditSliderScreen extends Screen
 {
@@ -91,20 +90,17 @@ public final class EditSliderScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX,
+	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
 		int mouseY, float partialTicks)
 	{
-		context.centeredText(minecraft.font, slider.getName(), width / 2, 20,
+		extractor.centeredText(minecraft.font, slider.getName(), width / 2, 20,
 			CommonColors.WHITE);
 		
-		valueField.extractRenderState(context, mouseX, mouseY, partialTicks);
+		valueField.extractRenderState(extractor, mouseX, mouseY, partialTicks);
 
-
-        List<Renderable> renderables =
-                ((ScreenAccessor) (Object) this).getRenderables();
-
-		for(Renderable drawable : renderables)
-			drawable.extractRenderState(context, mouseX, mouseY, partialTicks);
+		for(Renderable drawable : ((ScreenAccessor)(Object)this).getRenderables())
+			drawable.extractRenderState(extractor, mouseX, mouseY,
+				partialTicks);
 	}
 	
 	@Override

@@ -13,10 +13,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.wimods.freecam.clickgui.ClickGui;
-import net.wimods.freecam.mixin.ScreenAccessor;
 import net.wimods.freecam.util.RenderUtils;
-
-import java.util.List;
+import net.wimods.freecam.mixin.ScreenAccessor;
 
 public final class ClickGuiScreen extends Screen
 {
@@ -58,27 +56,23 @@ public final class ClickGuiScreen extends Screen
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX,
+	public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX,
 		int mouseY, float partialTicks)
 	{
-
-
-        List<Renderable> renderables =
-                ((ScreenAccessor) (Object) this).getRenderables();
-
-		for(Renderable drawable : renderables)
-			drawable.extractRenderState(context, mouseX, mouseY, partialTicks);
+		for(Renderable drawable : ((ScreenAccessor)(Object)this).getRenderables())
+			drawable.extractRenderState(extractor, mouseX, mouseY,
+				partialTicks);
 		
-		gui.render(context, mouseX, mouseY, partialTicks);
+		gui.render(extractor, mouseX, mouseY, partialTicks);
 		
 		// Show cursor position during gametests
 		if(System.getProperty("fabric.client.gametest") != null)
-			RenderUtils.drawBorder2D(context, mouseX - 1, mouseY - 1,
+			RenderUtils.drawBorder2D(extractor, mouseX - 1, mouseY - 1,
 				mouseX + 1, mouseY + 1, 0xFFFF0000);
 	}
 	
 	@Override
-	public void extractBackground(GuiGraphicsExtractor context, int mouseX,
+	public void extractBackground(GuiGraphicsExtractor extractor, int mouseX,
 		int mouseY, float deltaTicks)
 	{
 		// Don't blur
