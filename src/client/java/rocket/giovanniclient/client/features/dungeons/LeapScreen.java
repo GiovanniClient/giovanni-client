@@ -44,21 +44,29 @@ final class LeapScreen extends ContainerScreen {
         buttons.clear();
 
         var window = minecraft.getWindow();
-        int maximumScale = window.calculateScale(0, minecraft.isEnforceUnicode());
+        boolean enforceUnicode = minecraft.isEnforceUnicode();
+        int maximumScale = window.calculateScale(0, enforceUnicode);
+        int scaleStep = enforceUnicode ? 2 : 1;
+        int menuScale = Math.max(scaleStep, maximumScale - scaleStep);
         int menuWidth = Math.max(1, Math.ceilDiv(window.getWidth(), maximumScale));
         int menuHeight = Math.max(1, Math.ceilDiv(window.getHeight(), maximumScale));
-        float scaleX = (float) width / menuWidth;
-        float scaleY = (float) height / menuHeight;
+        float menuScaleRatio = (float) menuScale / maximumScale;
+        float scaledWidth = width * menuScaleRatio;
+        float scaledHeight = height * menuScaleRatio;
+        float scaleX = scaledWidth / menuWidth;
+        float scaleY = scaledHeight / menuHeight;
+        float offsetX = (width - scaledWidth) / 2F;
+        float offsetY = (height - scaledHeight) / 2F;
         titleScale = Math.min(scaleX, scaleY);
 
         LeapScreenLayout geometry = LeapScreenLayout.create(menuWidth, menuHeight);
-        titleY = geometry.titleY() * scaleY;
+        titleY = offsetY + geometry.titleY() * scaleY;
         // Keep widget bounds in Minecraft's input coordinates so hover and clicks follow the rendered cards.
         for (LeapScreenLayout.Card card : geometry.cards()) {
-            int x = Math.round(card.x() * scaleX);
-            int y = Math.round(card.y() * scaleY);
-            int right = Math.round((card.x() + card.width()) * scaleX);
-            int bottom = Math.round((card.y() + card.height()) * scaleY);
+            int x = Math.round(offsetX + card.x() * scaleX);
+            int y = Math.round(offsetY + card.y() * scaleY);
+            int right = Math.round(offsetX + (card.x() + card.width()) * scaleX);
+            int bottom = Math.round(offsetY + (card.y() + card.height()) * scaleY);
             buttons.add(addWidget(new LeapButton(x, y, right - x, bottom - y, card)));
         }
         containerTick();
