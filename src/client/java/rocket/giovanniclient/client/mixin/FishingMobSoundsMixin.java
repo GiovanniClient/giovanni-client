@@ -30,7 +30,7 @@ public abstract class FishingMobSoundsMixin {
 
     @Unique
     private static boolean giovanni$isMobDamageSound(String path) {
-        if (path.equals("item.wolf_armor.damage")) {
+        if (path.equals("item.wolf_armor.damage") || path.equals("entity.player.death") || path.equals("entity.player.hurt")) {
             return true;
         }
         if (!path.startsWith("entity.") || path.startsWith("entity.player.")
