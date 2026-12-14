@@ -61,6 +61,7 @@
     "render.NoHurtCamMixin",
     "render.NoLightningBoltsMixin",
     "render.NoNauseaMixin",
+    "render.NoSantaForIronmansMixin",
     "render.CameraTextureOverlaysMixin",
     "render.RatArmorStandRendererMixin",
     "render.RatItemDisplayRendererMixin",

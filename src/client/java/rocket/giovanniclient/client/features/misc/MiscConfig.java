@@ -40,4 +40,9 @@ public class MiscConfig {
     @ConfigOption(name = "Sea Creatures Shutup", desc = "Mute mob hurt and death sounds while holding a fishing rod")
     @ConfigEditorBoolean
     public boolean MUTE_FISHING_MOB_SOUNDS = false;
+
+    @Expose
+    @ConfigOption(name = "No Santa for Ironmans", desc = "Hide players with ♲ or Ⓑ in their nametag while holding an item with Gift in its name.")
+    @ConfigEditorBoolean
+    public boolean NO_SANTA_FOR_IRONMANS = false;
 }
