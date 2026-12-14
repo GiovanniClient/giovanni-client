@@ -89,6 +89,11 @@ public class PokedexMobGlow extends AbstractFeature {
         return activeIsland;
     }
 
+    static int uncataloguedRatOutlineColor() {
+        NameColor rat = NAMES.get(RatReplacer.RAT_NAME_KEY);
+        return rat != null && !MobPokedex.hasEntry(RatReplacer.RAT_NAME_KEY) ? 0xff000000 | rat.color() : 0;
+    }
+
     private static IslandGlowLists configuredLists() {
         RenderConfig config = ConfigManager.getConfig().rc;
         if (config.glowLists == null) config.glowLists = new IslandGlowLists();

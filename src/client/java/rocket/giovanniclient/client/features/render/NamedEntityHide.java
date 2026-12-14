@@ -100,6 +100,10 @@ public class NamedEntityHide extends AbstractFeature {
         return tracked != null && tracked.entityId() == entity.getId();
     }
 
+    static boolean hidesUncataloguedRat() {
+        return ACTIVE_NAME_KEYS.contains(RatReplacer.RAT_NAME_KEY);
+    }
+
     @Override
     public void onTick(Minecraft client) {
         if (client.level == null || client.player == null) {

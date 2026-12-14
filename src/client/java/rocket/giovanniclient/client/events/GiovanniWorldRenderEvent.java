@@ -13,10 +13,8 @@ import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector4f;
-import rocket.giovanniclient.client.features.render.GlbRatModel;
 import rocket.giovanniclient.client.features.render.GiovanniRenderLayers;
 import rocket.giovanniclient.client.features.render.PlayerTracer;
-import rocket.giovanniclient.client.features.render.RatReplacer;
 import rocket.giovanniclient.client.features.slayers.blaze.BlazeShieldHighlight;
 
 import java.util.ArrayList;
@@ -30,12 +28,11 @@ public class GiovanniWorldRenderEvent {
 
     /** Values only: no entities, mutable camera state or client references survive extraction. */
     public record Frame(Vec3 cameraPosition, List<BlazeShieldHighlight.RenderedBox> boxes,
-                        List<RatReplacer.RatRenderData> rats, List<Tracer> tracers) {
-        public static final Frame EMPTY = new Frame(Vec3.ZERO, List.of(), List.of(), List.of());
+                        List<Tracer> tracers) {
+        public static final Frame EMPTY = new Frame(Vec3.ZERO, List.of(), List.of());
 
         public Frame {
             boxes = List.copyOf(boxes);
-            rats = List.copyOf(rats);
             tracers = List.copyOf(tracers);
         }
     }
@@ -77,8 +74,7 @@ public class GiovanniWorldRenderEvent {
             }
         }
         return new Frame(cameraPosition,
-                BlazeShieldHighlight.extractRenderedBoxes(context.level(), tickProgress),
-                RatReplacer.extractRenderData(context.level(), tickProgress), tracers);
+                BlazeShieldHighlight.extractRenderedBoxes(context.level(), tickProgress), tracers);
     }
 
     private static AABB getLerpedBox(AbstractClientPlayer player, float tickProgress) {
@@ -94,14 +90,7 @@ public class GiovanniWorldRenderEvent {
             drawFilled(box.box(), box.fillArgb());
             drawOutline(box.box(), box.outlineArgb());
         }
-        for (RatReplacer.RatRenderData rat : frame.rats()) {
-            drawRat(rat);
-        }
         drawPlayerTracers();
-    }
-
-    private void drawRat(RatReplacer.RatRenderData rat) {
-        GlbRatModel.submit(collector, matrices, rat, frame.cameraPosition());
     }
 
     private void drawFilled(AABB box, int color) {

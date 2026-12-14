@@ -15,6 +15,8 @@ import java.util.Optional;
 public enum GiovanniRenderLayers {
     ;
 
+    private static final Identifier RAT_TEXTURE = Identifier.parse("giovanniclient:textures/entity/big_rat.png");
+
     private static final RenderPipeline TRACER_LINES_PIPELINE = RenderPipelines.register(
             RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
                     .withLocation(Identifier.parse("giovanniclient:pipeline/tracer_lines"))
@@ -39,8 +41,21 @@ public enum GiovanniRenderLayers {
 
     public static final RenderType RAT_MODEL = RenderType.create("giovanniclient:rat_model",
             RenderSetup.builder(RAT_MODEL_PIPELINE)
-                    .withTexture("Sampler0", Identifier.parse("giovanniclient:textures/entity/big_rat.png"))
+                    .withTexture("Sampler0", RAT_TEXTURE)
                     .useLightmap()
                     .useOverlay()
+                    .createRenderSetup());
+
+    private static final RenderPipeline RAT_OUTLINE_PIPELINE = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.OUTLINE_SNIPPET)
+                    .withLocation(Identifier.parse("giovanniclient:pipeline/rat_outline"))
+                    .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+                    .build()
+    );
+
+    public static final RenderType RAT_OUTLINE = RenderType.create("giovanniclient:rat_outline",
+            RenderSetup.builder(RAT_OUTLINE_PIPELINE)
+                    .withTexture("Sampler0", RAT_TEXTURE)
+                    .setOutline(RenderSetup.OutlineProperty.IS_OUTLINE)
                     .createRenderSetup());
 }

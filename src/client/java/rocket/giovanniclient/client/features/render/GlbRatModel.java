@@ -7,13 +7,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -23,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class GlbRatModel {
+    public static final float ARMOR_STAND_OFFSET = 1.38f;
     private static final Identifier MODEL_ID = Identifier.fromNamespaceAndPath("giovanniclient", "models/entity/big_rat.glb");
     private static final int CHUNK_JSON = 0x4E4F534A;
     private static final int CHUNK_BIN = 0x004E4942;
@@ -32,9 +34,18 @@ public final class GlbRatModel {
     private static volatile GlbRatModel instance;
 
     private final List<Vertex> vertices;
+    private final AABB bounds;
 
     private GlbRatModel(List<Vertex> vertices) {
         this.vertices = List.copyOf(vertices);
+        double radius = 0;
+        double height = 0;
+        for (Vertex vertex : vertices) {
+            radius = Math.max(radius, Math.hypot(vertex.x, vertex.z));
+            height = Math.max(height, vertex.y);
+        }
+        radius *= MODEL_SCALE;
+        this.bounds = new AABB(-radius, 0, -radius, radius, height * MODEL_SCALE, radius);
     }
 
     public static PreparableReloadListener reloadListener() {
@@ -60,18 +71,28 @@ public final class GlbRatModel {
         return instance != null;
     }
 
-    public static void submit(SubmitNodeCollector collector, PoseStack matrices, RatReplacer.RatRenderData rat, Vec3 cameraPosition) {
+    public static boolean isVisible(Frustum frustum, double x, double y, double z) {
         GlbRatModel model = instance;
-        if (model == null) return;
+        return model == null || frustum.isVisible(model.bounds.move(x, y, z));
+    }
+
+    public static boolean submit(SubmitNodeCollector collector, PoseStack matrices, float yaw, float yOffset, int outlineColor) {
+        GlbRatModel model = instance;
+        if (model == null) return false;
 
         matrices.pushPose();
-        matrices.translate(rat.position().x() - cameraPosition.x(), rat.position().y() - cameraPosition.y() + rat.yOffset(), rat.position().z() - cameraPosition.z());
-        matrices.rotateDegrees(Axis.YP, 180.0f - rat.yRot());
+        matrices.translate(0.0f, yOffset, 0.0f);
+        matrices.rotateDegrees(Axis.YP, 180.0f - yaw);
         matrices.scale(MODEL_SCALE, MODEL_SCALE, MODEL_SCALE);
 
         collector.submitCustomGeometry(matrices, GiovanniRenderLayers.RAT_MODEL, model::render);
+        if (outlineColor != 0) {
+            collector.submitCustomGeometry(matrices, GiovanniRenderLayers.RAT_OUTLINE,
+                    (pose, consumer) -> model.renderOutline(pose, consumer, outlineColor));
+        }
 
         matrices.popPose();
+        return true;
     }
 
     private void render(PoseStack.Pose pose, VertexConsumer consumer) {
@@ -82,6 +103,14 @@ public final class GlbRatModel {
                     .setOverlay(OverlayTexture.NO_OVERLAY)
                     .setLight(FULL_BRIGHT)
                     .setNormal(pose, vertex.nx, vertex.ny, vertex.nz);
+        }
+    }
+
+    private void renderOutline(PoseStack.Pose pose, VertexConsumer consumer, int outlineColor) {
+        for (Vertex vertex : vertices) {
+            consumer.addVertex(pose, vertex.x, vertex.y, vertex.z)
+                    .setUv(vertex.u, vertex.v)
+                    .setColor(outlineColor);
         }
     }
 
