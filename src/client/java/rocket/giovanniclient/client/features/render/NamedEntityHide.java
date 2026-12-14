@@ -1,6 +1,8 @@
 package rocket.giovanniclient.client.features.render;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -134,6 +136,7 @@ public class NamedEntityHide extends AbstractFeature {
         if (filters.isEmpty()) return;
         for (String filter : filters) {
             String key = normalize(filter);
+            String nametagKey = DexProfile.key(filter);
             for (MobPokedex.Mob mob : MobPokedex.mobs(filter)) {
                 for (MobPokedex.Part part : mob.parts()) {
                     Entity entity = part.entity();
@@ -142,6 +145,9 @@ public class NamedEntityHide extends AbstractFeature {
                         DEX_MOBS.put(entity.getUUID(), new Tracked(entity.getId(), key));
                     } else {
                         DECORATIONS.put(entity.getUUID(), new Tracked(entity.getId(), key));
+                    }
+                    if (part.role() != DexProfile.Role.LABEL) {
+                        trackNearbyNametags(client.level, entity, key, nametagKey);
                     }
                 }
             }
@@ -171,6 +177,16 @@ public class NamedEntityHide extends AbstractFeature {
                     }
                 }
                 break;
+            }
+        }
+    }
+
+    private static void trackNearbyNametags(ClientLevel level, Entity mobPart, String key, String nametagKey) {
+        AABB searchBox = mobPart.getBoundingBox().inflate(1.0, 3.0, 1.0);
+        for (ArmorStand stand : level.getEntitiesOfClass(ArmorStand.class, searchBox, ArmorStand::isAlive)) {
+            var name = stand.getCustomName();
+            if (name != null && DexProfile.key(ChatFormatting.stripFormatting(name.getString())).contains(nametagKey)) {
+                DECORATIONS.put(stand.getUUID(), new Tracked(stand.getId(), key));
             }
         }
     }
