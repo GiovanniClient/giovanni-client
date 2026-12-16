@@ -2,8 +2,8 @@ package rocket.giovanniclient.client.mixin.keybinds;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
+import org.lwjgl.sdl.SDLKeyboard;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -26,8 +26,10 @@ public abstract class GuiScaleKeybindMixin {
         var scaleKey = ClientKeybinds.cycleGuiScale();
         if (scaleKey == null || scaleKey.isUnbound() || !scaleKey.matches(key)) return;
         if (screen instanceof KeyBindsScreen controls && controls.selectedKey != null) return;
+
+        // Minecraft handles nested fields and sign editors. Some mod overlays only enable SDL text input.
         if (key.getType() != InputConstants.Type.MOUSE
-                && screen.getFocused() instanceof EditBox field && field.canConsumeInput()) return;
+                && (screen.isInputCaptured() || SDLKeyboard.SDL_TextInputActive(client.getWindow().handle()))) return;
 
         GuiScaleCycler.cycle(client);
         cir.setReturnValue(true);
