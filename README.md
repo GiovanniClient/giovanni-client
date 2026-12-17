@@ -1,12 +1,5 @@
-> [!IMPORTANT]
-> 9 nov 2026
-> ratterscanner has just answered my messages finally and apparently my mod is now getting verified again. New GiovanniClient official release (verified!) soon!
->
-> 11 sep 2026
-> ratterscanner mods are completely ignoring me so for now i've made a Github Action that \
-> builds .jar(s) every time i push new code and makes a [prerelease](https://github.com/GiovanniClient/giovanni-client/releases) \
-> eventually i'll just abandon the idea of getting my code verified if they don't collaborate and make normal releases
-> 
+> [!TIP]
+> Download GiovanniClient from [here](https://github.com/GiovanniClient/giovanni-client/releases/latest)!
 
 # GiovanniClient
 GiovanniClient is an opensource *QoL* mod for Hypixel Skyblock for modern minecraft versions. <br />
