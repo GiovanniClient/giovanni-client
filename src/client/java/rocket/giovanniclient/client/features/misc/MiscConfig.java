@@ -42,7 +42,7 @@ public class MiscConfig {
     public boolean MUTE_FISHING_MOB_SOUNDS = false;
 
     @Expose
-    @ConfigOption(name = "No Santa for Ironmans", desc = "Hide players with ♲ or Ⓑ in their nametag while holding an item with Gift in its name.")
+    @ConfigOption(name = "No Santa for Ironmans", desc = "While holding a Gift, hides Ironman, Bingo, and players you've already gifted.")
     @ConfigEditorBoolean
     public boolean NO_SANTA_FOR_IRONMANS = false;
 }
