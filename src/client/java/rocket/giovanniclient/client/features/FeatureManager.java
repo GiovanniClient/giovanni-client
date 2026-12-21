@@ -22,6 +22,7 @@ import rocket.giovanniclient.client.features.render.NamedEntityHide;
 import rocket.giovanniclient.client.features.render.RatReplacer;
 import rocket.giovanniclient.client.features.render.StarredMobESP;
 import rocket.giovanniclient.client.features.rift.AutoAgaricusCap;
+import rocket.giovanniclient.client.features.rift.BacteDeathAlert;
 import rocket.giovanniclient.client.features.slayers.blaze.BlazeShieldHighlight;
 import rocket.giovanniclient.client.features.slayers.enderman.AutoSoulcry;
 import rocket.giovanniclient.client.util.PlayerLocator;
@@ -61,6 +62,7 @@ public class FeatureManager {
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> bingoSplashAlerts.shutdown());
 
         register(new AutoAgaricusCap());
+        register(new BacteDeathAlert());
         register(new FakeMotesLoss());
 
         register(new StarredMobESP());
