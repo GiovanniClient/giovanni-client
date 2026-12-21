@@ -10,4 +10,9 @@ public class RiftConfig {
     @ConfigOption(name = "Auto Agaricus Cap", desc = "Look at the mushrooms")
     @ConfigEditorBoolean
     public boolean AUTOAGARICUS_CAP_TOGGLE = false;
+
+    @Expose
+    @ConfigOption(name = "Bacte Death Alert", desc = "Show a local chat message when you enter the Rift and Bacte's row is all slime blocks.")
+    @ConfigEditorBoolean
+    public boolean BACTE_DEATH_ALERT = true;
 }
