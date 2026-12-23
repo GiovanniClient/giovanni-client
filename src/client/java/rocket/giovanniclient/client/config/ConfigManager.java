@@ -66,7 +66,7 @@ public class ConfigManager {
         }
         loadConfig();
         if (config.dungeon == null) config.dungeon = new DungeonConfig();
-        config.dungeon.normalizeLeapClassOrder();
+        config.dungeon.normalize();
         BlockReplacements.refresh();
         registerClientConfigStateObservers();
         syncClientConfigState();
@@ -93,7 +93,11 @@ public class ConfigManager {
             return;
         }
         try (var reader = Files.newBufferedReader(CONFIG_FILE, StandardCharsets.UTF_8)) {
-            config = GSON.fromJson(reader, MainConfig.class);
+            JsonElement document = JsonParser.parseReader(reader);
+            if (document instanceof JsonObject root && root.get("dungeon") instanceof JsonObject dungeon) {
+                DungeonConfig.migrateSpiritLeapConfig(dungeon);
+            }
+            config = GSON.fromJson(document, MainConfig.class);
             if (config == null) throw new IOException("Empty file");
         } catch (Exception e) {
             LOGGER.error("Failed to load config; restoring defaults", e);

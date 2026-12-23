@@ -15,7 +15,7 @@ public final class SpiritLeap extends AbstractFeature {
 
     public SpiritLeap() {
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
-            if (overlay || !ConfigManager.getConfig().dungeon.announceLeaps) return;
+            if (overlay || !ConfigManager.getConfig().dungeon.spiritLeap.announceLeaps) return;
 
             var match = CONFIRMED_LEAP.matcher(ScoreboardUtils.stripMinecraftFormatting(message.getString()).strip());
             if (!match.matches()) return;
@@ -33,13 +33,18 @@ public final class SpiritLeap extends AbstractFeature {
 
         String title = ScoreboardUtils.stripMinecraftFormatting(next.getTitle().getString());
         if (!title.equals("Spirit Leap") && !title.equals("Teleport to Player")) return next;
-        DungeonConfig config = ConfigManager.getConfig().dungeon;
+        var config = ConfigManager.getConfig().dungeon.spiritLeap;
         if (!config.leapMenu) return next;
 
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.player.containerMenu != original.getMenu()) return next;
         if (title.equals("Teleport to Player") && !LeapTargets.isInDungeon(client)) return next;
 
-        return new LeapScreen(original, client.player.getInventory(), config.leapClassOrder);
+        return new LeapScreen(original, client.player.getInventory(), config);
+    }
+
+    public static void openPreview(Minecraft client) {
+        // Let chat close after command submission before opening the preview.
+        client.schedule(() -> client.gui.setScreen(LeapScreen.preview(ConfigManager.getConfig().dungeon.spiritLeap)));
     }
 }

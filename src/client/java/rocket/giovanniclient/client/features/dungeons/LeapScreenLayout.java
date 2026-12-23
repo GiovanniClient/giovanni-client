@@ -1,5 +1,7 @@
 package rocket.giovanniclient.client.features.dungeons;
 
+import rocket.giovanniclient.client.features.dungeons.DungeonConfig.SpiritLeapOptions;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +12,18 @@ record LeapScreenLayout(int titleY, List<LeapScreenLayout.Card> cards) {
     private static final double LOWEST_COSINE = Math.cos(2 * VERTEX_ANGLE);
     private static final double LOWER_WIDTH_RATIO = Math.sin(2 * VERTEX_ANGLE) / UPPER_SINE;
     private static final double UPPER_HEIGHT_RATIO = (1 - Math.cos(VERTEX_ANGLE)) / (1 - LOWEST_COSINE);
+
+    static float menuScale(int maximumScale, boolean enforceUnicode, int size) {
+        if (size == SpiritLeapOptions.MAX_MENU_SIZE) return maximumScale;
+
+        int scaleStep = enforceUnicode ? 2 : 1;
+        float originalScale = Math.max(scaleStep, maximumScale - scaleStep);
+        // Keep smaller sizes available even when Minecraft's scale is already at its minimum.
+        float minimumScale = Math.min(scaleStep, originalScale * 0.75F);
+        float progress = (float) (size - SpiritLeapOptions.MIN_MENU_SIZE)
+                / (SpiritLeapOptions.DEFAULT_MENU_SIZE - SpiritLeapOptions.MIN_MENU_SIZE);
+        return minimumScale + (originalScale - minimumScale) * progress;
+    }
 
     static LeapScreenLayout create(int width, int height) {
         int contentWidth = Math.min(424, width - Math.min(24, width / 8));

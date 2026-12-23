@@ -32,7 +32,7 @@ public class MainConfig extends Config {
     public AutoSolversConfig asc = new AutoSolversConfig();
 
     @Expose
-    @Category(name = "Dungeon", desc = "Catacombs interface and party chat settings.")
+    @Category(name = "Dungeon", desc = "Catacombs interface, party chat, and rendering settings.")
     public DungeonConfig dungeon = new DungeonConfig();
 
     @Expose

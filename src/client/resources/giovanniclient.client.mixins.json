@@ -24,6 +24,7 @@
     "render.AlfonsoNameTagMixin",
     "render.ArmorStandRenderStateMixin",
     "render.ArmorStandGlowMixin",
+    "render.DungeonBatRendererMixin",
     "render.ItemDisplayRenderStateMixin",
     "compat.ReiDraggingStackOrderMixin",
     "compat.SboDianaAfkTimeoutMixin",

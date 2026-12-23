@@ -14,6 +14,7 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.TagValueOutput;
 import rocket.giovanniclient.client.config.ConfigManager;
+import rocket.giovanniclient.client.features.dungeons.SpiritLeap;
 import rocket.giovanniclient.client.features.farming.AutoPestCycle;
 import rocket.giovanniclient.client.features.inventorybuttons.EditModeState;
 import rocket.giovanniclient.client.features.misc.BingoSplashAlerts;
@@ -98,12 +99,16 @@ public final class ClientCustomCommands {
                         context.getSource().sendFeedback(Component.literal("§e/gio§7: open the configuration. §e/gio dex help§7: show all Pokédex commands."));
                         context.getSource().sendFeedback(Component.literal("§e/gio update-check§7: check for GiovanniClient updates."));
                         context.getSource().sendFeedback(Component.literal("§e/gio splash§7: preview the Bingo Splash alert."));
+                        context.getSource().sendFeedback(Component.literal("§e/gio spiritleap§7: preview the Spirit Leap menu."));
                         context.getSource().sendFeedback(Component.literal("§e/gio farming§7: toggle Farming for this Garden visit. Turns off when you leave."));
                         context.getSource().sendFeedback(Component.literal("§e/gio glow <name|list|remove <name>|clear|off>§7: saved list, up to 10 names per island."));
                         context.getSource().sendFeedback(Component.literal("§e/gio hide <name|list|remove <name>|clear|off>§7: hide mobs."));
                         context.getSource().sendFeedback(Component.literal("§e/gio replaceblock <block> <replacement block>§7, list, remove <block>, clear."));
                         context.getSource().sendFeedback(Component.literal("§e/gio weather <clear|rain|thunder|snow|off>§7: override the weather until you close the game, in all worlds and dimensions."));
                         context.getSource().sendFeedback(Component.literal("§7/gio, /giovanni, /giovanniclient and /zoo always stay local, including on errors."));
+                        return 1;
+                    })).then(ClientCommands.literal("spiritleap").executes(context -> {
+                        SpiritLeap.openPreview(Minecraft.getInstance());
                         return 1;
                     })).then(ClientCommands.literal("farming").executes(context -> AutoPestCycle.toggle()))
                     .then(BlockReplacementCommands.create()).then(WeatherCommands.create())
