@@ -12,14 +12,14 @@ import java.util.regex.Pattern;
 
 public final class NoSantaForIronmans {
     private static final Pattern GIFT_CONFIRMATION = Pattern.compile(
-            "[A-Z]+! \\+[0-9][0-9,]* Coins gift with ([A-Za-z0-9_]{1,16})!");
+        "gift with (?:\\[[^\\]]+\\]\\s+)?([A-Za-z0-9_]{1,16})!");
     private static final Set<String> GIFTED_PLAYERS = ConcurrentHashMap.newKeySet();
 
     private NoSantaForIronmans() {}
 
     public static void onChatMessage(String plainText) {
         var confirmation = GIFT_CONFIRMATION.matcher(plainText.strip());
-        if (confirmation.matches()) {
+        if (confirmation.find()) {
             GIFTED_PLAYERS.add(confirmation.group(1).toLowerCase(Locale.ROOT));
         }
     }
