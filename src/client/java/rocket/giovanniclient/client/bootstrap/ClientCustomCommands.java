@@ -30,6 +30,13 @@ import rocket.giovanniclient.client.util.TabListUtils;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Random;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -37,6 +44,12 @@ import java.util.regex.Pattern;
 import static rocket.giovanniclient.client.GiovanniClientClient.UPDATE_MANAGER;
 
 public final class ClientCustomCommands {
+    private static final long SKYBLOCK_YEAR_SECONDS = 446_400L;
+    private static final int SKYBLOCK_ANCHOR_YEAR = 534;
+    private static final Instant SKYBLOCK_ANCHOR = LocalDateTime.of(2026, 12, 25, 14, 55)
+            .atZone(ZoneId.of("Europe/Rome")).toInstant();
+    private static final ZoneId DYE_ROTATION_ZONE = ZoneId.systemDefault();
+    private static final DateTimeFormatter DYE_ROTATION_FORMAT = DateTimeFormatter.ofPattern("dd MMM yyyy 'at' HH:mm z", Locale.ENGLISH);
     private static final long LOWBALL_VARIATION_COINS = 1_000_000_000L;
     private static final Pattern PURSE_PATTERN = Pattern.compile("(?i).*\\bPurse:\\s*([\\d,]+).*");
     private static final String[] LOWBALL_TEMPLATES = {
@@ -73,7 +86,11 @@ public final class ClientCustomCommands {
                     .then(ClientCommands.literal("splash").executes(context -> {
                         BingoSplashAlerts.preview(Minecraft.getInstance());
                         return 1;
-                    })));
+                    }))
+                    .then(ClientCommands.literal("dye")
+                            .then(ClientCommands.argument("dye", StringArgumentType.greedyString())
+                                    .suggests((context, builder) -> SharedSuggestionProvider.suggest(VINCENT_DYES, builder))
+                                    .executes(ClientCustomCommands::predictDye))));
             inventorybuttons(dispatcher);
             slash_dumpsidebar(dispatcher);
             slash_dumptab(dispatcher);
@@ -99,6 +116,7 @@ public final class ClientCustomCommands {
                         context.getSource().sendFeedback(Component.literal("§e/gio§7: open the configuration. §e/gio dex help§7: show all Pokédex commands."));
                         context.getSource().sendFeedback(Component.literal("§e/gio update-check§7: check for GiovanniClient updates."));
                         context.getSource().sendFeedback(Component.literal("§e/gio splash§7: preview the Bingo Splash alert."));
+                        context.getSource().sendFeedback(Component.literal("§e/gio dye <name>§7: show the next 2x/3x rotations with date and time in your computer's timezone."));
                         context.getSource().sendFeedback(Component.literal("§e/gio spiritleap§7: preview the Spirit Leap menu."));
                         context.getSource().sendFeedback(Component.literal("§e/gio farming§7: toggle Farming for this Garden visit. Turns off when you leave."));
                         context.getSource().sendFeedback(Component.literal("§e/gio glow <name|list|remove <name>|clear|off>§7: saved list, up to 10 names per island."));
@@ -224,6 +242,70 @@ public final class ClientCustomCommands {
                                         return added ? 1 : 0;
                                     }))));
         }
+    }
+
+    private static final List<String> VINCENT_DYES = List.of(
+            "Celeste", "Periwinkle", "Holly", "Brick Red", "Secret", "Sangria",
+            "Celadon", "Pearlescent", "Midnight", "Necron", "Matcha", "Archfiend",
+            "Bone", "Pelt", "Nadeshiko", "Frostbitten", "Iceberg", "Copper",
+            "Dark Purple", "Treasure", "Flame", "Fossil", "Nyanza", "Wild Strawberry",
+            "Livid", "Emerald", "Mythological", "Mocha", "Byzantium", "Jade",
+            "Aquamarine", "Tentacle", "Cyclamen", "Dung", "Mango", "Carmine"
+    );
+
+    private static int predictDye(CommandContext<FabricClientCommandSource> context) {
+        String requested = StringArgumentType.getString(context, "dye").trim();
+        String dye = VINCENT_DYES.stream().filter(name -> name.equalsIgnoreCase(requested)).findFirst().orElse(null);
+        if (dye == null) {
+            context.getSource().sendFeedback(Component.literal("§cInvalid dye. Choose one of: " + String.join(", ", VINCENT_DYES)));
+            return 0;
+        }
+
+        Instant now = Instant.now();
+        int currentYear = currentSkyBlockYear(now);
+
+        Integer year2x = null;
+        Integer year3x = null;
+        Instant nextRotationAfter = now;
+        for (int year = currentYear; year <= currentYear + 1000 && (year2x == null || year3x == null); year++) {
+            Instant rotationStart = skyBlockYearStart(year);
+            if (!rotationStart.isAfter(nextRotationAfter)) continue;
+            List<String> pool = new ArrayList<>();
+            int y0 = year - 1;
+            for (int i = 0; i < VINCENT_DYES.size(); i++) {
+                if (i % 2 == Math.floorMod(y0, 2)) pool.add(VINCENT_DYES.get(i));
+            }
+            Collections.shuffle(pool, new Random((long) y0));
+            if (pool.get(0).equals(dye) || pool.get(2).equals(dye)) {
+                if (year2x == null) year2x = year;
+            }
+            if (pool.get(1).equals(dye) && year3x == null) year3x = year;
+        }
+
+        if (year2x == null || year3x == null) {
+            context.getSource().sendFeedback(Component.literal("§cCould not calculate the upcoming rotations for " + dye + "."));
+            return 0;
+        }
+
+        String rotation3x = formatRotation(year3x);
+        String rotation2x = formatRotation(year2x);
+        context.getSource().sendFeedback(Component.literal("§e" + dye + "§7 — upcoming rotations (computer timezone):"));
+        context.getSource().sendFeedback(Component.literal("§b3x§7: " + rotation3x));
+        context.getSource().sendFeedback(Component.literal("§b2x§7: " + rotation2x));
+        return 1;
+    }
+
+    private static Instant skyBlockYearStart(int year) {
+        return SKYBLOCK_ANCHOR.plusSeconds((long) (year - SKYBLOCK_ANCHOR_YEAR) * SKYBLOCK_YEAR_SECONDS);
+    }
+
+    private static int currentSkyBlockYear(Instant now) {
+        long elapsedSeconds = now.getEpochSecond() - SKYBLOCK_ANCHOR.getEpochSecond();
+        return SKYBLOCK_ANCHOR_YEAR + (int) Math.floorDiv(elapsedSeconds, SKYBLOCK_YEAR_SECONDS);
+    }
+
+    private static String formatRotation(int year) {
+        return "Skyblock Year " + year + " — " + DYE_ROTATION_FORMAT.format(skyBlockYearStart(year).atZone(DYE_ROTATION_ZONE));
     }
 
     private static boolean requireGlowIsland(CommandContext<FabricClientCommandSource> context) {
